@@ -1,40 +1,48 @@
 import 'dotenv/config';
-import cors from 'cors';
-import express from 'express';
+import { rateLimit } from 'express-rate-limit';
+import { createApp } from './app.js';
 import pool, { checkDatabaseConnection } from './config/db.js';
+import { createAuthController } from './controllers/authController.js';
+import { authenticate } from './middleware/authMiddleware.js';
+import { createUserRepository } from './repositories/userRepository.js';
+import { createAuthRoutes } from './routes/authRoutes.js';
+import { createAuthService } from './services/authService.js';
 
-const app = express();
 const PORT = process.env.PORT || 5000;
 const CORS_ORIGIN = process.env.CORS_ORIGIN || 'http://localhost:5173';
+const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '1d';
 
-app.use(
-  cors({
-    origin: CORS_ORIGIN,
-  })
-);
-app.use(express.json());
+const userRepository = createUserRepository({ pool });
+const authService = createAuthService({
+  userRepository,
+  jwtSecret: JWT_SECRET,
+  jwtExpiresIn: JWT_EXPIRES_IN,
+});
+const authController = createAuthController({ authService });
+const authMiddleware = authenticate({ jwtSecret: JWT_SECRET, userRepository });
 
-app.get('/health', (_req, res) => {
-  res.status(200).json({
-    status: 'ok',
-    service: 'event-booking-server',
-  });
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    status: 'error',
+    message: 'Too many login attempts. Please try again in 15 minutes.',
+  },
 });
 
-app.get('/health/db', async (_req, res) => {
-  try {
-    await pool.query('SELECT 1');
-    res.status(200).json({
-      status: 'ok',
-      database: 'connected',
-    });
-  } catch (error) {
-    console.error('Database health check failed:', error.message);
-    res.status(503).json({
-      status: 'error',
-      database: 'disconnected',
-    });
-  }
+const authRoutes = createAuthRoutes({
+  authController,
+  authMiddleware,
+  loginLimiter,
+});
+
+const app = createApp({
+  authRoutes,
+  pool,
+  corsOrigin: CORS_ORIGIN,
 });
 
 async function startServer() {
