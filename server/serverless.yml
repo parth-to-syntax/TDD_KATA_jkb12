@@ -1,5 +1,4 @@
 service: kata-event-booking-api
-frameworkVersion: '3'
 
 provider:
   name: aws
@@ -8,6 +7,22 @@ provider:
   stage: ${opt:stage, 'prod'}
   memorySize: 512
   timeout: 15
+  httpApi:
+    cors:
+      allowedOrigins:
+        - https://eventbooking-ashy.vercel.app
+        - http://localhost:5173
+      allowedHeaders:
+        - Content-Type
+        - Authorization
+      allowedMethods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+      allowCredentials: true
   environment:
     NODE_ENV: production
     DATABASE_URL: ${env:DATABASE_URL}
