@@ -7,9 +7,9 @@
     --accent-orange: #F5F5F5;
     --accent-sage: #929292;
     --highlight-gold: #E5E5E5;
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-display: 'Syne', 'Inter', system-ui, sans-serif;
-    --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Manrope', Georgia, serif;
   }
 
   body {

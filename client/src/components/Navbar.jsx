@@ -62,77 +62,80 @@ export function Navbar() {
     { to: '/cart', label: 'Cart', icon: ShoppingCart, end: false },
     { to: '/bookings', label: 'My Bookings', icon: Ticket, end: false },
     ...(user?.role === 'ADMIN'
-      ? [{ to: '/admin', label: 'Admin Dashboard', icon: User, end: false }]
+      ? [{ to: '/admin', label: 'Admin', icon: User, end: false }]
       : []),
   ];
 
-  const initials = (user?.name || 'U')
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+  const initial = (user?.name || 'U').trim().charAt(0).toUpperCase();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#292929] bg-[#080808]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-8">
-          <Link to="/" aria-label="KATA home">
-            <BrandLogo />
-          </Link>
+    <header className="sticky top-4 z-40 mx-auto w-full max-w-[1400px] px-4 sm:px-6">
+      <div className="flex h-16 items-center justify-between rounded-2xl border border-white/10 bg-[rgba(12,12,12,0.72)] px-4 sm:px-6 backdrop-blur-[20px] shadow-lg shadow-black/40">
+        <Link to="/" aria-label="KATA home" className="shrink-0">
+          <BrandLogo />
+        </Link>
 
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = item.end
-                ? location.pathname === item.to
-                : location.pathname.startsWith(item.to);
+        {/* Centered Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = item.end
+              ? location.pathname === item.to
+              : location.pathname.startsWith(item.to);
 
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={cn(
-                    'relative inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'text-[#F5F5F5]'
-                      : 'text-[#929292] hover:text-[#F5F5F5]'
-                  )}
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                  {isActive && (
-                    <motion.span
-                      layoutId="navbar-active-indicator"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-x-2 -bottom-[13px] h-0.5 rounded-full bg-[#F5F5F5]"
-                    />
-                  )}
-                </NavLink>
-              );
-            })}
-          </nav>
-        </div>
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={cn(
+                  'relative inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[15px] font-medium transition-colors',
+                  isActive
+                    ? 'text-[#F5F5F5]'
+                    : 'text-[#929292] hover:text-[#F5F5F5]'
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-white/10"
+                  />
+                )}
+                <Icon className="relative z-10 h-3.5 w-3.5" />
+                <span className="relative z-10">{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </nav>
 
-        <div className="flex items-center gap-3">
+        {/* Right: Circular Avatar & Dropdown */}
+        <div className="flex items-center gap-2">
           <div className="relative hidden md:block" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setDropdownOpen((open) => !open)}
               aria-expanded={dropdownOpen}
               aria-haspopup="menu"
-              className="flex items-center gap-2.5 rounded-xl border border-[#292929] bg-[#111111] px-3 py-1.5 text-sm text-[#F5F5F5] transition-colors hover:border-[#3D434A] hover:bg-[#24292E] cursor-pointer"
+              className="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2.5 text-sm text-[#F5F5F5] transition-colors hover:bg-white/5 cursor-pointer"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F5F5F5]/20 text-xs font-bold text-[#F5F5F5]">
-                {initials}
-              </span>
-              <span className="max-w-[140px] truncate font-medium">
+              {user?.avatar_url ? (
+                <img
+                  src={user.avatar_url}
+                  alt={user.name}
+                  className="h-9 w-9 rounded-full object-cover border border-white/15"
+                />
+              ) : (
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#181818] text-xs font-semibold text-[#F5F5F5]">
+                  {initial}
+                </span>
+              )}
+              <span className="max-w-[120px] truncate text-sm font-medium text-[#F5F5F5]">
                 {user?.name}
               </span>
               <ChevronDown
                 className={cn(
-                  'h-4 w-4 text-[#929292] transition-transform duration-150',
+                  'h-3.5 w-3.5 text-[#929292] transition-transform duration-150',
                   dropdownOpen && 'rotate-180'
                 )}
               />
@@ -146,14 +149,14 @@ export function Navbar() {
                   exit={{ opacity: 0, y: 4, scale: 0.97 }}
                   transition={{ duration: 0.14 }}
                   role="menu"
-                  className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#292929] bg-[#111111] p-2 shadow-2xl shadow-black/60"
+                  className="absolute right-0 mt-3 w-60 rounded-2xl border border-white/10 bg-[#111111]/95 p-2 backdrop-blur-xl shadow-2xl shadow-black/60"
                 >
-                  <div className="border-b border-[#292929] px-3 py-2.5">
+                  <div className="border-b border-white/10 px-3 py-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <p className="truncate text-sm font-semibold text-[#F5F5F5]">
                         {user?.name}
                       </p>
-                      <span className="rounded-full bg-[#E5E5E5]/15 px-2 py-0.5 text-[11px] font-semibold text-[#E5E5E5]">
+                      <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-medium text-[#E5E5E5]">
                         {user?.role}
                       </span>
                     </div>
@@ -167,7 +170,7 @@ export function Navbar() {
                       to="/bookings"
                       onClick={() => setDropdownOpen(false)}
                       role="menuitem"
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#929292] transition-colors hover:bg-[#181818] hover:text-[#F5F5F5]"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#929292] transition-colors hover:bg-white/10 hover:text-[#F5F5F5]"
                     >
                       <Ticket className="h-4 w-4" />
                       My Bookings
@@ -176,9 +179,9 @@ export function Navbar() {
                       type="button"
                       onClick={handleLogout}
                       role="menuitem"
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#F5F5F5] transition-colors hover:bg-[#F5F5F5]/10 cursor-pointer"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#F5F5F5] transition-colors hover:bg-white/10 cursor-pointer"
                     >
-                      <LogOut className="h-4 w-4" />
+                      <LogOut className="h-4 w-4 text-[#929292]" />
                       Sign out
                     </button>
                   </div>
@@ -192,7 +195,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex md:hidden items-center justify-center rounded-xl border border-[#292929] bg-[#111111] p-2 text-[#F5F5F5] hover:bg-[#181818] cursor-pointer"
+            className="inline-flex md:hidden items-center justify-center rounded-full border border-white/10 bg-[#181818] p-2 text-[#F5F5F5] hover:bg-white/10 cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -202,15 +205,15 @@ export function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="border-t border-[#292929] bg-[#1A1D21] md:hidden overflow-hidden"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            className="mt-2 rounded-2xl border border-white/10 bg-[#111111]/95 p-4 backdrop-blur-xl md:hidden"
           >
-            <div className="space-y-2 px-4 py-4">
-              <div className="flex items-center gap-3 rounded-xl bg-[#22262B] px-3 py-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F5F5F5]/20 text-sm font-semibold text-[#F5F5F5]">
-                  <User className="h-4 w-4" />
+            <div className="space-y-2">
+              <div className="flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#181818] text-xs font-semibold text-[#F5F5F5]">
+                  {initial}
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-[#F5F5F5]">
@@ -230,10 +233,10 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
                       cn(
-                        'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                        'flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
                         isActive
-                          ? 'bg-[#F5F5F5]/15 text-[#F5F5F5]'
-                          : 'text-[#929292] hover:bg-[#181818] hover:text-[#F5F5F5]'
+                          ? 'bg-white/10 text-[#F5F5F5]'
+                          : 'text-[#929292] hover:bg-white/5 hover:text-[#F5F5F5]'
                       )
                     }
                   >
@@ -246,9 +249,9 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#F5F5F5] hover:bg-[#F5F5F5]/10 cursor-pointer"
+                className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#F5F5F5] hover:bg-white/10 cursor-pointer"
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-4 w-4 text-[#929292]" />
                 Sign out
               </button>
             </div>

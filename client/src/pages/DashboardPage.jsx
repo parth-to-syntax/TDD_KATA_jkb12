@@ -15,6 +15,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { EventCard } from '../components/EventCard';
 import { EventCardSkeleton } from '../components/EventCardSkeleton';
 import { Footer } from '../components/Footer';
+import Galaxy from '../components/Galaxy';
 import { Navbar } from '../components/Navbar';
 import { Button } from '../components/ui/Button';
 import { useAuth } from '../context/AuthContext';
@@ -98,9 +99,20 @@ export function DashboardPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
-          className="border-b border-[#292929] pb-8"
+          className="relative overflow-hidden rounded-3xl border border-[#292929] bg-[#0B0B0B] p-6 sm:p-10"
         >
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="pointer-events-none absolute inset-0 opacity-80">
+            <Galaxy
+              density={1}
+              glowIntensity={0.3}
+              flareIntensity={1}
+              starSpeed={0.5}
+              saturation={0}
+              mouseRepulsion
+              clickWarp
+            />
+          </div>
+          <div className="relative z-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#929292]">
                 KATA · Curated Live Experiences
