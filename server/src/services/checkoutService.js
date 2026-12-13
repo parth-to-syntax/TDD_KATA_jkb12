@@ -228,8 +228,8 @@ export function createCheckoutService({
         });
 
         const bookingReference = generateBookingReference();
-        const avgRupees = (quote.subtotalPaise / holds.length / 100).toFixed(2);
-        const finalRupees = (quote.finalAmountPaise / 100).toFixed(2);
+        const perTicketFinalRupees = (quote.finalAmountPaise / holds.length / 100).toFixed(2);
+        const totalRupees = (Number(perTicketFinalRupees) * holds.length).toFixed(2);
 
         // 6. Insert booking with full price snapshot
         const bookingRes = await client.query(
@@ -244,8 +244,8 @@ export function createCheckoutService({
             userId,
             eventId,
             holds.length,
-            avgRupees,
-            finalRupees,
+            perTicketFinalRupees,
+            totalRupees,
             bookingReference,
             quote.subtotalPaise,
             quote.convenienceFeePaise,

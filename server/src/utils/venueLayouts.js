@@ -54,10 +54,20 @@ function getTemplateKey(category) {
   return 'conference';
 }
 
+function formatRowLabel(index) {
+  if (index < 26) return String.fromCharCode(65 + index);
+  const first = String.fromCharCode(65 + Math.floor(index / 26) - 1);
+  const second = String.fromCharCode(65 + (index % 26));
+  return `${first}${second}`;
+}
+
 export function buildSectionsAndSeats({ category, totalSeats, basePrice }) {
-  const template = SECTION_TEMPLATES[getTemplateKey(category)];
+  const key = getTemplateKey(category);
+  const template = SECTION_TEMPLATES[key];
+  const isAuditorium = key === 'theatre' || key === 'conference';
   const sections = [];
   let remaining = totalSeats;
+  let globalRowOffset = 0;
 
   template.forEach((tpl, idx) => {
     const isLast = idx === template.length - 1;
@@ -70,22 +80,27 @@ export function buildSectionsAndSeats({ category, totalSeats, basePrice }) {
     const sectionPrice = Math.round(Number(basePrice) * tpl.multiplier);
     const seats = [];
     const seatsPerRow = tpl.seatsPerRow || 10;
+    const rowsInSection = Math.ceil(clampedCount / seatsPerRow);
 
     for (let i = 0; i < clampedCount; i++) {
-      const rowIndex = Math.floor(i / seatsPerRow);
-      const rowLabel = String.fromCharCode(65 + (rowIndex % 26));
+      const localRowIndex = Math.floor(i / seatsPerRow);
+      const rowIndex = isAuditorium ? globalRowOffset + localRowIndex : localRowIndex;
+      const rowLabel = formatRowLabel(rowIndex);
       const seatNumber = (i % seatsPerRow) + 1;
       const paddedNum = String(seatNumber).padStart(2, '0');
-      const suffix = rowIndex >= 26 ? `${Math.floor(rowIndex / 26)}` : '';
-      const seat_code = `${tpl.prefix}-${rowLabel}${suffix}${paddedNum}`;
+      const seat_code = `${tpl.prefix}-${rowLabel}${paddedNum}`;
 
       seats.push({
-        row_label: `${rowLabel}${suffix}`,
+        row_label: rowLabel,
         seat_number: seatNumber,
         seat_code,
         price: sectionPrice,
         status: 'AVAILABLE',
       });
+    }
+
+    if (isAuditorium) {
+      globalRowOffset += rowsInSection;
     }
 
     sections.push({

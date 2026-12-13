@@ -146,6 +146,7 @@ export function DashboardPage() {
                 <input
                   type="date"
                   aria-label="Filter from date"
+                  min={new Date().toISOString().slice(0, 10)}
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
                   className="h-11 w-full rounded-xl border border-[#2E3339] bg-[#121518] pl-10 pr-3 text-sm text-[#F4EFE6] [color-scheme:dark] focus-visible:outline-none focus-visible:border-[#E66A3D] focus-visible:ring-2 focus-visible:ring-[#E66A3D]/25"

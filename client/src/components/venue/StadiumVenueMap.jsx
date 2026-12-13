@@ -279,9 +279,13 @@ export function StadiumVenueMap({
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="mt-6 overflow-x-auto pb-2"
+            className="mt-6 space-y-4"
           >
-            <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 min-w-[320px]">
+            <div className="mx-auto max-w-md rounded-t-2xl border border-[#E66A3D]/40 bg-[#241E1B] py-2 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#D7B56D]">
+              ↑ {isSports ? 'Playing Field / Pitch This Way' : 'Main Stage This Way'} ↑
+            </div>
+            <div className="overflow-x-auto pb-2">
+              <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 min-w-[320px]">
               {activeSeats.map((seat) => {
                 const eff = seat.effective_status || seat.status;
                 const isAvailable = eff === 'AVAILABLE';
@@ -313,6 +317,7 @@ export function StadiumVenueMap({
                   </button>
                 );
               })}
+              </div>
             </div>
           </motion.div>
         )}

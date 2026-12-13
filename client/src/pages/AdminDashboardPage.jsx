@@ -396,6 +396,7 @@ export function AdminDashboardPage() {
                   id="evt-date"
                   type="date"
                   required
+                  min={new Date().toISOString().slice(0, 10)}
                   className="[color-scheme:dark]"
                   value={form.date}
                   onChange={(e) => setForm({ ...form, date: e.target.value })}
