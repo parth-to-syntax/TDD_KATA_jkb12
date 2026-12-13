@@ -17,6 +17,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Serverless Framework build artifacts
+.serverless
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
