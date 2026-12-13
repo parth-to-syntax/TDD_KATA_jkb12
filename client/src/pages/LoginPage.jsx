@@ -16,7 +16,7 @@ export function LoginPage() {
   const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || '/';
+  const from = location.state?.from?.pathname || '/discover';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

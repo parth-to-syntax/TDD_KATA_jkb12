@@ -58,7 +58,7 @@ export function Navbar() {
   }
 
   const navItems = [
-    { to: '/', label: 'Discover', icon: CalendarDays, end: true },
+    { to: '/discover', label: 'Discover', icon: CalendarDays, end: true },
     { to: '/cart', label: 'Cart', icon: ShoppingCart, end: false },
     { to: '/bookings', label: 'My Bookings', icon: Ticket, end: false },
     ...(user?.role === 'ADMIN'

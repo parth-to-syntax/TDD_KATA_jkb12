@@ -5,6 +5,16 @@
     "serviceConfigFileName": "serverless.yml",
     "service": {
       "service": "kata-event-booking-api",
+      "package": {
+        "patterns": [
+          "!.env",
+          "!.env.*"
+        ],
+        "artifactsS3KeyDirname": "serverless/kata-event-booking-api/prod/code-artifacts",
+        "deploymentBucket": "serverless-framework-deployments-ap-south-1-6f3f289a-dfbd",
+        "artifact": "/Users/parthsrivastava/Desktop/TDD/server/.serverless/kata-event-booking-api.zip",
+        "artifactDirectoryName": "serverless/kata-event-booking-api/prod/1797168071807-2026-12-13T13:21:11.807Z"
+      },
       "provider": {
         "name": "aws",
         "runtime": "nodejs20.x",
@@ -35,7 +45,7 @@
         },
         "environment": {
           "NODE_ENV": "production",
-          "DATABASE_URL": "postgresql://neondb_owner:npg_QMkvqH5wLR7F@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+          "DATABASE_URL": "postgresql://neondb_owner:npg_Laeir8wYMkI1@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
           "JWT_SECRET": "<REDACTED>",
           "JWT_EXPIRES_IN": "1d",
           "CORS_ORIGIN": "https://eventbooking-ashy.vercel.app/,http://localhost:5173",
@@ -199,7 +209,7 @@
               "Properties": {
                 "Code": {
                   "S3Bucket": "serverless-framework-deployments-ap-south-1-6f3f289a-dfbd",
-                  "S3Key": "serverless/kata-event-booking-api/prod/1797167540836-2026-12-13T13:12:20.836Z/kata-event-booking-api.zip"
+                  "S3Key": "serverless/kata-event-booking-api/prod/1797168071807-2026-12-13T13:21:11.807Z/kata-event-booking-api.zip"
                 },
                 "Handler": "src/lambda.handler",
                 "Runtime": "nodejs20.x",
@@ -209,7 +219,7 @@
                 "Environment": {
                   "Variables": {
                     "NODE_ENV": "production",
-                    "DATABASE_URL": "postgresql://neondb_owner:npg_QMkvqH5wLR7F@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+                    "DATABASE_URL": "postgresql://neondb_owner:npg_Laeir8wYMkI1@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
                     "JWT_SECRET": "<REDACTED>",
                     "JWT_EXPIRES_IN": "1d",
                     "CORS_ORIGIN": "https://eventbooking-ashy.vercel.app/,http://localhost:5173",
@@ -234,7 +244,7 @@
               "Properties": {
                 "Code": {
                   "S3Bucket": "serverless-framework-deployments-ap-south-1-6f3f289a-dfbd",
-                  "S3Key": "serverless/kata-event-booking-api/prod/1797167540836-2026-12-13T13:12:20.836Z/kata-event-booking-api.zip"
+                  "S3Key": "serverless/kata-event-booking-api/prod/1797168071807-2026-12-13T13:21:11.807Z/kata-event-booking-api.zip"
                 },
                 "Handler": "src/workers/bookingWorker.handler",
                 "Runtime": "nodejs20.x",
@@ -244,7 +254,7 @@
                 "Environment": {
                   "Variables": {
                     "NODE_ENV": "production",
-                    "DATABASE_URL": "postgresql://neondb_owner:npg_QMkvqH5wLR7F@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+                    "DATABASE_URL": "postgresql://neondb_owner:npg_Laeir8wYMkI1@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
                     "JWT_SECRET": "<REDACTED>",
                     "JWT_EXPIRES_IN": "1d",
                     "CORS_ORIGIN": "https://eventbooking-ashy.vercel.app/,http://localhost:5173",
@@ -264,24 +274,24 @@
                 "BookingWorkerLogGroup"
               ]
             },
-            "ApiLambdaVersionK4PbMj6L9NtMYXtd8X6wTKVHPdYL4dmKJMk6OV2cM": {
+            "ApiLambdaVersiontxvBAvP0zrGYDH3k0dLvmflXbQzvqkDfr1qgSvTJe4": {
               "Type": "AWS::Lambda::Version",
               "DeletionPolicy": "Retain",
               "Properties": {
                 "FunctionName": {
                   "Ref": "ApiLambdaFunction"
                 },
-                "CodeSha256": "WVtB1+SMif/DZlQj3DKfJKPM8SOtd5XLmFqwxsURZZY="
+                "CodeSha256": "B4gCL3qbyPAIKMkveDLKEo3ibTyDCa1thGWXd8amnPA="
               }
             },
-            "BookingWorkerLambdaVersionrz8D3l62xSrOEAYMqK3iA5xjHfTO8JJHi2TS3vDHdI": {
+            "BookingWorkerLambdaVersioneXVTPbA5fZKrQbJmg6ZjXEtgYRcobByVxruYmtgQ41c": {
               "Type": "AWS::Lambda::Version",
               "DeletionPolicy": "Retain",
               "Properties": {
                 "FunctionName": {
                   "Ref": "BookingWorkerLambdaFunction"
                 },
-                "CodeSha256": "WVtB1+SMif/DZlQj3DKfJKPM8SOtd5XLmFqwxsURZZY="
+                "CodeSha256": "B4gCL3qbyPAIKMkveDLKEo3ibTyDCa1thGWXd8amnPA="
               }
             },
             "BookingWorkerEventSourceMappingSQSBookingNotificationsQueue": {
@@ -496,7 +506,7 @@
             "ApiLambdaFunctionQualifiedArn": {
               "Description": "Current Lambda function version",
               "Value": {
-                "Ref": "ApiLambdaVersionK4PbMj6L9NtMYXtd8X6wTKVHPdYL4dmKJMk6OV2cM"
+                "Ref": "ApiLambdaVersiontxvBAvP0zrGYDH3k0dLvmflXbQzvqkDfr1qgSvTJe4"
               },
               "Export": {
                 "Name": "sls-kata-event-booking-api-prod-ApiLambdaFunctionQualifiedArn"
@@ -505,7 +515,7 @@
             "BookingWorkerLambdaFunctionQualifiedArn": {
               "Description": "Current Lambda function version",
               "Value": {
-                "Ref": "BookingWorkerLambdaVersionrz8D3l62xSrOEAYMqK3iA5xjHfTO8JJHi2TS3vDHdI"
+                "Ref": "BookingWorkerLambdaVersioneXVTPbA5fZKrQbJmg6ZjXEtgYRcobByVxruYmtgQ41c"
               },
               "Export": {
                 "Name": "sls-kata-event-booking-api-prod-BookingWorkerLambdaFunctionQualifiedArn"
@@ -584,7 +594,7 @@
           "memory": 512,
           "runtime": "nodejs20.x",
           "vpc": {},
-          "versionLogicalId": "ApiLambdaVersionK4PbMj6L9NtMYXtd8X6wTKVHPdYL4dmKJMk6OV2cM"
+          "versionLogicalId": "ApiLambdaVersiontxvBAvP0zrGYDH3k0dLvmflXbQzvqkDfr1qgSvTJe4"
         },
         "bookingWorker": {
           "handler": "src/workers/bookingWorker.handler",
@@ -607,7 +617,7 @@
           "memory": 512,
           "runtime": "nodejs20.x",
           "vpc": {},
-          "versionLogicalId": "BookingWorkerLambdaVersionrz8D3l62xSrOEAYMqK3iA5xjHfTO8JJHi2TS3vDHdI"
+          "versionLogicalId": "BookingWorkerLambdaVersioneXVTPbA5fZKrQbJmg6ZjXEtgYRcobByVxruYmtgQ41c"
         }
       },
       "resources": {
@@ -669,7 +679,7 @@
       },
       "environment": {
         "NODE_ENV": "production",
-        "DATABASE_URL": "postgresql://neondb_owner:npg_QMkvqH5wLR7F@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+        "DATABASE_URL": "postgresql://neondb_owner:npg_Laeir8wYMkI1@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
         "JWT_SECRET": "<REDACTED>",
         "JWT_EXPIRES_IN": "1d",
         "CORS_ORIGIN": "https://eventbooking-ashy.vercel.app/,http://localhost:5173",
@@ -833,7 +843,7 @@
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-ap-south-1-6f3f289a-dfbd",
-                "S3Key": "serverless/kata-event-booking-api/prod/1797167540836-2026-12-13T13:12:20.836Z/kata-event-booking-api.zip"
+                "S3Key": "serverless/kata-event-booking-api/prod/1797168071807-2026-12-13T13:21:11.807Z/kata-event-booking-api.zip"
               },
               "Handler": "src/lambda.handler",
               "Runtime": "nodejs20.x",
@@ -843,7 +853,7 @@
               "Environment": {
                 "Variables": {
                   "NODE_ENV": "production",
-                  "DATABASE_URL": "postgresql://neondb_owner:npg_QMkvqH5wLR7F@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+                  "DATABASE_URL": "postgresql://neondb_owner:npg_Laeir8wYMkI1@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
                   "JWT_SECRET": "<REDACTED>",
                   "JWT_EXPIRES_IN": "1d",
                   "CORS_ORIGIN": "https://eventbooking-ashy.vercel.app/,http://localhost:5173",
@@ -868,7 +878,7 @@
             "Properties": {
               "Code": {
                 "S3Bucket": "serverless-framework-deployments-ap-south-1-6f3f289a-dfbd",
-                "S3Key": "serverless/kata-event-booking-api/prod/1797167540836-2026-12-13T13:12:20.836Z/kata-event-booking-api.zip"
+                "S3Key": "serverless/kata-event-booking-api/prod/1797168071807-2026-12-13T13:21:11.807Z/kata-event-booking-api.zip"
               },
               "Handler": "src/workers/bookingWorker.handler",
               "Runtime": "nodejs20.x",
@@ -878,7 +888,7 @@
               "Environment": {
                 "Variables": {
                   "NODE_ENV": "production",
-                  "DATABASE_URL": "postgresql://neondb_owner:npg_QMkvqH5wLR7F@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+                  "DATABASE_URL": "postgresql://neondb_owner:npg_Laeir8wYMkI1@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
                   "JWT_SECRET": "<REDACTED>",
                   "JWT_EXPIRES_IN": "1d",
                   "CORS_ORIGIN": "https://eventbooking-ashy.vercel.app/,http://localhost:5173",
@@ -898,24 +908,24 @@
               "BookingWorkerLogGroup"
             ]
           },
-          "ApiLambdaVersionK4PbMj6L9NtMYXtd8X6wTKVHPdYL4dmKJMk6OV2cM": {
+          "ApiLambdaVersiontxvBAvP0zrGYDH3k0dLvmflXbQzvqkDfr1qgSvTJe4": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "ApiLambdaFunction"
               },
-              "CodeSha256": "WVtB1+SMif/DZlQj3DKfJKPM8SOtd5XLmFqwxsURZZY="
+              "CodeSha256": "B4gCL3qbyPAIKMkveDLKEo3ibTyDCa1thGWXd8amnPA="
             }
           },
-          "BookingWorkerLambdaVersionrz8D3l62xSrOEAYMqK3iA5xjHfTO8JJHi2TS3vDHdI": {
+          "BookingWorkerLambdaVersioneXVTPbA5fZKrQbJmg6ZjXEtgYRcobByVxruYmtgQ41c": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "BookingWorkerLambdaFunction"
               },
-              "CodeSha256": "WVtB1+SMif/DZlQj3DKfJKPM8SOtd5XLmFqwxsURZZY="
+              "CodeSha256": "B4gCL3qbyPAIKMkveDLKEo3ibTyDCa1thGWXd8amnPA="
             }
           },
           "BookingWorkerEventSourceMappingSQSBookingNotificationsQueue": {
@@ -1130,7 +1140,7 @@
           "ApiLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "ApiLambdaVersionK4PbMj6L9NtMYXtd8X6wTKVHPdYL4dmKJMk6OV2cM"
+              "Ref": "ApiLambdaVersiontxvBAvP0zrGYDH3k0dLvmflXbQzvqkDfr1qgSvTJe4"
             },
             "Export": {
               "Name": "sls-kata-event-booking-api-prod-ApiLambdaFunctionQualifiedArn"
@@ -1139,7 +1149,7 @@
           "BookingWorkerLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "BookingWorkerLambdaVersionrz8D3l62xSrOEAYMqK3iA5xjHfTO8JJHi2TS3vDHdI"
+              "Ref": "BookingWorkerLambdaVersioneXVTPbA5fZKrQbJmg6ZjXEtgYRcobByVxruYmtgQ41c"
             },
             "Export": {
               "Name": "sls-kata-event-booking-api-prod-BookingWorkerLambdaFunctionQualifiedArn"
@@ -1192,7 +1202,7 @@
       "serviceProvider": null,
       "instanceParameters": null
     },
-    "serviceRawFile": "service: kata-event-booking-api\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  region: ${opt:region, 'ap-south-1'}\n  stage: ${opt:stage, 'prod'}\n  memorySize: 512\n  timeout: 15\n  httpApi:\n    cors:\n      allowedOrigins:\n        - https://eventbooking-ashy.vercel.app\n        - http://localhost:5173\n      allowedHeaders:\n        - Content-Type\n        - Authorization\n      allowedMethods:\n        - GET\n        - POST\n        - PUT\n        - PATCH\n        - DELETE\n        - OPTIONS\n      allowCredentials: true\n  environment:\n    NODE_ENV: production\n    DATABASE_URL: ${env:DATABASE_URL}\n    JWT_SECRET: ${env:JWT_SECRET}\n    JWT_EXPIRES_IN: ${env:JWT_EXPIRES_IN, '1d'}\n    CORS_ORIGIN: ${env:CORS_ORIGIN, 'https://eventbooking-ashy.vercel.app'}\n    BOOKING_QUEUE_URL: !Ref BookingNotificationsQueue\n  iam:\n    role:\n      statements:\n        - Effect: Allow\n          Action:\n            - sqs:SendMessage\n            - sqs:ReceiveMessage\n            - sqs:DeleteMessage\n            - sqs:GetQueueAttributes\n          Resource:\n            - !GetAtt BookingNotificationsQueue.Arn\n\nfunctions:\n  # Express API Gateway Proxy (handles /health, /api/auth/*, /api/events/*, /api/holds/*, /api/checkout/*, /api/bookings/*, /api/admin/*)\n  api:\n    handler: src/lambda.handler\n    events:\n      - httpApi:\n          path: /health\n          method: GET\n      - httpApi:\n          path: /health/db\n          method: GET\n      - httpApi:\n          path: /api/{proxy+}\n          method: ANY\n\n  # Async SQS Worker for booking confirmations, email/SMS receipts, and hold cleanup\n  bookingWorker:\n    handler: src/workers/bookingWorker.handler\n    timeout: 30\n    events:\n      - sqs:\n          arn: !GetAtt BookingNotificationsQueue.Arn\n          batchSize: 5\n\nresources:\n  Resources:\n    BookingNotificationsDLQ:\n      Type: AWS::SQS::Queue\n      Properties:\n        QueueName: ${self:service}-${self:provider.stage}-booking-dlq\n        MessageRetentionPeriod: 1209600 # 14 days\n\n    BookingNotificationsQueue:\n      Type: AWS::SQS::Queue\n      Properties:\n        QueueName: ${self:service}-${self:provider.stage}-booking-queue\n        VisibilityTimeout: 60\n        RedrivePolicy:\n          deadLetterTargetArn: !GetAtt BookingNotificationsDLQ.Arn\n          maxReceiveCount: 3\n",
+    "serviceRawFile": "service: kata-event-booking-api\n\npackage:\n  patterns:\n    - '!.env'\n    - '!.env.*'\n\nprovider:\n  name: aws\n  runtime: nodejs20.x\n  region: ${opt:region, 'ap-south-1'}\n  stage: ${opt:stage, 'prod'}\n  memorySize: 512\n  timeout: 15\n  httpApi:\n    cors:\n      allowedOrigins:\n        - https://eventbooking-ashy.vercel.app\n        - http://localhost:5173\n      allowedHeaders:\n        - Content-Type\n        - Authorization\n      allowedMethods:\n        - GET\n        - POST\n        - PUT\n        - PATCH\n        - DELETE\n        - OPTIONS\n      allowCredentials: true\n  environment:\n    NODE_ENV: production\n    DATABASE_URL: ${env:DATABASE_URL}\n    JWT_SECRET: ${env:JWT_SECRET}\n    JWT_EXPIRES_IN: ${env:JWT_EXPIRES_IN, '1d'}\n    CORS_ORIGIN: ${env:CORS_ORIGIN, 'https://eventbooking-ashy.vercel.app'}\n    BOOKING_QUEUE_URL: !Ref BookingNotificationsQueue\n  iam:\n    role:\n      statements:\n        - Effect: Allow\n          Action:\n            - sqs:SendMessage\n            - sqs:ReceiveMessage\n            - sqs:DeleteMessage\n            - sqs:GetQueueAttributes\n          Resource:\n            - !GetAtt BookingNotificationsQueue.Arn\n\nfunctions:\n  # Express API Gateway Proxy (handles /health, /api/auth/*, /api/events/*, /api/holds/*, /api/checkout/*, /api/bookings/*, /api/admin/*)\n  api:\n    handler: src/lambda.handler\n    events:\n      - httpApi:\n          path: /health\n          method: GET\n      - httpApi:\n          path: /health/db\n          method: GET\n      - httpApi:\n          path: /api/{proxy+}\n          method: ANY\n\n  # Async SQS Worker for booking confirmations, email/SMS receipts, and hold cleanup\n  bookingWorker:\n    handler: src/workers/bookingWorker.handler\n    timeout: 30\n    events:\n      - sqs:\n          arn: !GetAtt BookingNotificationsQueue.Arn\n          batchSize: 5\n\nresources:\n  Resources:\n    BookingNotificationsDLQ:\n      Type: AWS::SQS::Queue\n      Properties:\n        QueueName: ${self:service}-${self:provider.stage}-booking-dlq\n        MessageRetentionPeriod: 1209600 # 14 days\n\n    BookingNotificationsQueue:\n      Type: AWS::SQS::Queue\n      Properties:\n        QueueName: ${self:service}-${self:provider.stage}-booking-queue\n        VisibilityTimeout: 60\n        RedrivePolicy:\n          deadLetterTargetArn: !GetAtt BookingNotificationsDLQ.Arn\n          maxReceiveCount: 3\n",
     "command": [
       "deploy"
     ],
@@ -1208,8 +1218,8 @@
     "serviceProviderAwsCfStackName": "kata-event-booking-api-prod",
     "serviceProviderAwsCfStackId": "arn:aws:cloudformation:ap-south-1:401324857048:stack/kata-event-booking-api-prod/ee858690-f6f3-11f1-a789-02ffd62b8a8f",
     "serviceProviderAwsCfStackCreated": "2026-12-13T12:51:36.511Z",
-    "serviceProviderAwsCfStackUpdated": null,
-    "serviceProviderAwsCfStackStatus": "CREATE_COMPLETE",
+    "serviceProviderAwsCfStackUpdated": "2026-12-13T13:12:29.594Z",
+    "serviceProviderAwsCfStackStatus": "UPDATE_COMPLETE",
     "serviceProviderAwsCfStackOutputs": [
       {
         "OutputKey": "BookingWorkerLambdaFunctionQualifiedArn",
@@ -1373,7 +1383,7 @@
           "Properties": {
             "Code": {
               "S3Bucket": "serverless-framework-deployments-ap-south-1-6f3f289a-dfbd",
-              "S3Key": "serverless/kata-event-booking-api/prod/1797167540836-2026-12-13T13:12:20.836Z/kata-event-booking-api.zip"
+              "S3Key": "serverless/kata-event-booking-api/prod/1797168071807-2026-12-13T13:21:11.807Z/kata-event-booking-api.zip"
             },
             "Handler": "src/lambda.handler",
             "Runtime": "nodejs20.x",
@@ -1383,7 +1393,7 @@
             "Environment": {
               "Variables": {
                 "NODE_ENV": "production",
-                "DATABASE_URL": "postgresql://neondb_owner:npg_QMkvqH5wLR7F@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+                "DATABASE_URL": "postgresql://neondb_owner:npg_Laeir8wYMkI1@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
                 "JWT_SECRET": "<REDACTED>",
                 "JWT_EXPIRES_IN": "1d",
                 "CORS_ORIGIN": "https://eventbooking-ashy.vercel.app/,http://localhost:5173",
@@ -1408,7 +1418,7 @@
           "Properties": {
             "Code": {
               "S3Bucket": "serverless-framework-deployments-ap-south-1-6f3f289a-dfbd",
-              "S3Key": "serverless/kata-event-booking-api/prod/1797167540836-2026-12-13T13:12:20.836Z/kata-event-booking-api.zip"
+              "S3Key": "serverless/kata-event-booking-api/prod/1797168071807-2026-12-13T13:21:11.807Z/kata-event-booking-api.zip"
             },
             "Handler": "src/workers/bookingWorker.handler",
             "Runtime": "nodejs20.x",
@@ -1418,7 +1428,7 @@
             "Environment": {
               "Variables": {
                 "NODE_ENV": "production",
-                "DATABASE_URL": "postgresql://neondb_owner:npg_QMkvqH5wLR7F@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+                "DATABASE_URL": "postgresql://neondb_owner:npg_Laeir8wYMkI1@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
                 "JWT_SECRET": "<REDACTED>",
                 "JWT_EXPIRES_IN": "1d",
                 "CORS_ORIGIN": "https://eventbooking-ashy.vercel.app/,http://localhost:5173",
@@ -1438,24 +1448,24 @@
             "BookingWorkerLogGroup"
           ]
         },
-        "ApiLambdaVersionK4PbMj6L9NtMYXtd8X6wTKVHPdYL4dmKJMk6OV2cM": {
+        "ApiLambdaVersiontxvBAvP0zrGYDH3k0dLvmflXbQzvqkDfr1qgSvTJe4": {
           "Type": "AWS::Lambda::Version",
           "DeletionPolicy": "Retain",
           "Properties": {
             "FunctionName": {
               "Ref": "ApiLambdaFunction"
             },
-            "CodeSha256": "WVtB1+SMif/DZlQj3DKfJKPM8SOtd5XLmFqwxsURZZY="
+            "CodeSha256": "B4gCL3qbyPAIKMkveDLKEo3ibTyDCa1thGWXd8amnPA="
           }
         },
-        "BookingWorkerLambdaVersionrz8D3l62xSrOEAYMqK3iA5xjHfTO8JJHi2TS3vDHdI": {
+        "BookingWorkerLambdaVersioneXVTPbA5fZKrQbJmg6ZjXEtgYRcobByVxruYmtgQ41c": {
           "Type": "AWS::Lambda::Version",
           "DeletionPolicy": "Retain",
           "Properties": {
             "FunctionName": {
               "Ref": "BookingWorkerLambdaFunction"
             },
-            "CodeSha256": "WVtB1+SMif/DZlQj3DKfJKPM8SOtd5XLmFqwxsURZZY="
+            "CodeSha256": "B4gCL3qbyPAIKMkveDLKEo3ibTyDCa1thGWXd8amnPA="
           }
         },
         "BookingWorkerEventSourceMappingSQSBookingNotificationsQueue": {
@@ -1670,7 +1680,7 @@
         "ApiLambdaFunctionQualifiedArn": {
           "Description": "Current Lambda function version",
           "Value": {
-            "Ref": "ApiLambdaVersionK4PbMj6L9NtMYXtd8X6wTKVHPdYL4dmKJMk6OV2cM"
+            "Ref": "ApiLambdaVersiontxvBAvP0zrGYDH3k0dLvmflXbQzvqkDfr1qgSvTJe4"
           },
           "Export": {
             "Name": "sls-kata-event-booking-api-prod-ApiLambdaFunctionQualifiedArn"
@@ -1679,7 +1689,7 @@
         "BookingWorkerLambdaFunctionQualifiedArn": {
           "Description": "Current Lambda function version",
           "Value": {
-            "Ref": "BookingWorkerLambdaVersionrz8D3l62xSrOEAYMqK3iA5xjHfTO8JJHi2TS3vDHdI"
+            "Ref": "BookingWorkerLambdaVersioneXVTPbA5fZKrQbJmg6ZjXEtgYRcobByVxruYmtgQ41c"
           },
           "Export": {
             "Name": "sls-kata-event-booking-api-prod-BookingWorkerLambdaFunctionQualifiedArn"

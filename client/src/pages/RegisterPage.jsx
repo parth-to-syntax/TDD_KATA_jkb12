@@ -44,7 +44,7 @@ export function RegisterPage() {
   const passwordsMatch = password === confirmPassword;
 
   if (!authLoading && isAuthenticated) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/discover" replace />;
   }
 
   async function handleSubmit(event) {
@@ -79,7 +79,7 @@ export function RegisterPage() {
         description: `Welcome to KATA, ${data.user?.name || name.trim()}.`,
         variant: 'success',
       });
-      navigate('/', { replace: true });
+      navigate('/discover', { replace: true });
     } catch (err) {
       setError(err.message || 'Unable to create account.');
     } finally {
