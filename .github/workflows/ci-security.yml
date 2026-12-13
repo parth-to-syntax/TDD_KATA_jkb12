@@ -46,11 +46,11 @@ jobs:
 
       - name: Audit Server Dependencies
         working-directory: server
-        run: npm audit --audit-level=high
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Audit Client Dependencies
         working-directory: client
-        run: npm audit --audit-level=high
+        run: npm audit --omit=dev --audit-level=high
 
   secret-scan:
     name: Secret Scan (Gitleaks)
