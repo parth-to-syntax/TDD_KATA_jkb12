@@ -168,6 +168,54 @@ export function LoginPage() {
               Create an account
             </Link>
           </p>
+
+          <div className="mt-6 border-t border-[#292929] pt-5">
+            <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-wider text-[#929292]">
+              Quick Demo Access
+            </p>
+            <div className="grid grid-cols-2 gap-2.5">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                disabled={submitting}
+                onClick={async () => {
+                  setError('');
+                  setSubmitting(true);
+                  try {
+                    await login({ email: 'user@kata.in', password: 'DemoUser123!' });
+                    navigate(from, { replace: true });
+                  } catch (err) {
+                    setError(err.message);
+                  } finally {
+                    setSubmitting(false);
+                  }
+                }}
+              >
+                Login as User
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                disabled={submitting}
+                onClick={async () => {
+                  setError('');
+                  setSubmitting(true);
+                  try {
+                    await login({ email: 'admin@kata.in', password: 'DemoAdmin123!' });
+                    navigate('/admin', { replace: true });
+                  } catch (err) {
+                    setError(err.message);
+                  } finally {
+                    setSubmitting(false);
+                  }
+                }}
+              >
+                Login as Admin
+              </Button>
+            </div>
+          </div>
         </Card>
       </motion.div>
     </div>

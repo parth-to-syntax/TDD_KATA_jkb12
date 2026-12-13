@@ -1,9 +1,17 @@
+import { deleteCachedKey, getCachedJson, setCachedJson } from '../config/redis.js';
 import { AppError } from '../utils/AppError.js';
+
+const UPCOMING_EVENTS_CACHE_KEY = 'kata:events:upcoming';
 
 export function createEventService({ eventRepository }) {
   return {
     async listUpcomingEvents() {
-      return eventRepository.findUpcoming();
+      const cached = await getCachedJson(UPCOMING_EVENTS_CACHE_KEY);
+      if (cached) return cached;
+
+      const events = await eventRepository.findUpcoming();
+      await setCachedJson(UPCOMING_EVENTS_CACHE_KEY, events, 60);
+      return events;
     },
 
     async listAllEventsForAdmin() {
@@ -33,7 +41,9 @@ export function createEventService({ eventRepository }) {
       if (existing) {
         throw new AppError('An event with this event_code already exists', 409);
       }
-      return eventRepository.createEvent(data);
+      const created = await eventRepository.createEvent(data);
+      await deleteCachedKey(UPCOMING_EVENTS_CACHE_KEY);
+      return created;
     },
 
     async addSeats(eventId, { additionalSeats, sectionCode }) {
@@ -48,6 +58,7 @@ export function createEventService({ eventRepository }) {
       if (!updated) {
         throw new AppError('Target venue section not found for this event', 404);
       }
+      await deleteCachedKey(UPCOMING_EVENTS_CACHE_KEY);
       return updated;
     },
 

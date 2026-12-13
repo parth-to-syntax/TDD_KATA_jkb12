@@ -34,6 +34,8 @@ provider:
     JWT_SECRET: ${env:JWT_SECRET}
     JWT_EXPIRES_IN: ${env:JWT_EXPIRES_IN, '1d'}
     CORS_ORIGIN: ${env:CORS_ORIGIN, 'https://eventbooking-ashy.vercel.app'}
+    UPSTASH_REDIS_REST_URL: ${env:UPSTASH_REDIS_REST_URL, ''}
+    UPSTASH_REDIS_REST_TOKEN: ${env:UPSTASH_REDIS_REST_TOKEN, ''}
     BOOKING_QUEUE_URL: !Ref BookingNotificationsQueue
   iam:
     role:
