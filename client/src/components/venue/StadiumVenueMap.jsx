@@ -4,12 +4,41 @@ import { useMemo, useState } from 'react';
 import { formatEventPrice } from '../../lib/eventMedia';
 import { cn } from '../../lib/utils';
 
-const STANDS = [
-  { key: 'NORTH', label: 'North Stand' },
-  { key: 'SOUTH', label: 'South Stand' },
-  { key: 'EAST', label: 'East Stand' },
-  { key: 'WEST', label: 'West Stand' },
-];
+const STAND_ANGLES = {
+  NORTH: { start: -130, end: -50 },
+  EAST: { start: -40, end: 40 },
+  SOUTH: { start: 50, end: 130 },
+  WEST: { start: 140, end: 220 },
+};
+
+const TIER_COLORS = {
+  LOWER: '#E66A3D',
+  UPPER: '#D7B56D',
+};
+
+function polarToCartesian(cx, cy, r, angleDeg) {
+  const rad = ((angleDeg - 90) * Math.PI) / 180;
+  return {
+    x: cx + r * Math.cos(rad),
+    y: cy + r * Math.sin(rad),
+  };
+}
+
+function describeArcWedge(cx, cy, rInner, rOuter, startAngle, endAngle) {
+  const p1 = polarToCartesian(cx, cy, rOuter, endAngle);
+  const p2 = polarToCartesian(cx, cy, rOuter, startAngle);
+  const p3 = polarToCartesian(cx, cy, rInner, startAngle);
+  const p4 = polarToCartesian(cx, cy, rInner, endAngle);
+  const largeArc = endAngle - startAngle <= 180 ? '0' : '1';
+
+  return [
+    `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+    `A ${rOuter} ${rOuter} 0 ${largeArc} 0 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+    `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+    `A ${rInner} ${rInner} 0 ${largeArc} 1 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+    'Z',
+  ].join(' ');
+}
 
 export function StadiumVenueMap({
   category,
@@ -18,7 +47,6 @@ export function StadiumVenueMap({
   selectedSeatIds,
   onToggleSeat,
 }) {
-  const [selectedStand, setSelectedStand] = useState(null);
   const [selectedSectionId, setSelectedSectionId] = useState(null);
   const isSports = (category || '').toLowerCase() === 'sports';
 
@@ -32,35 +60,12 @@ export function StadiumVenueMap({
     return map;
   }, [seats]);
 
-  const standSections = useMemo(() => {
-    if (!selectedStand) return [];
-    return sections.filter(
-      (s) => (s.section_type || '').toUpperCase() === selectedStand
-    );
-  }, [sections, selectedStand]);
-
   const activeSection = sections.find(
     (s) => String(s.section_id) === String(selectedSectionId)
   );
   const activeSeats = activeSection
     ? seatsBySection.get(String(activeSection.section_id)) || []
     : [];
-
-  function getStandStats(standKey) {
-    const matching = sections.filter(
-      (s) => (s.section_type || '').toUpperCase() === standKey
-    );
-    let available = 0;
-    let total = 0;
-    for (const sec of matching) {
-      const secSeats = seatsBySection.get(String(sec.section_id)) || [];
-      total += secSeats.length;
-      available += secSeats.filter(
-        (s) => (s.effective_status || s.status) === 'AVAILABLE'
-      ).length;
-    }
-    return { available, total };
-  }
 
   return (
     <div className="rounded-2xl border border-[#2A2F35] bg-[#1E2226] p-5 sm:p-6">
@@ -69,193 +74,206 @@ export function StadiumVenueMap({
           <h2 className="text-lg font-bold text-[#F4EFE6]">
             {activeSection
               ? activeSection.section_name
-              : selectedStand
-              ? `${selectedStand} Stand — Choose Tier`
               : isSports
-              ? 'Oval Stadium — Select a Stand'
-              : 'Circular Arena — Select a Stand'}
+              ? 'Stadium Overview — Select a Section'
+              : 'Arena Overview — Select a Section'}
           </h2>
           <p className="text-xs text-[#B9C0B5]">
             {activeSection
               ? 'Select available seats below, then add them to your cart.'
-              : selectedStand
-              ? 'Choose Lower Tier or Upper Tier to view seats.'
-              : 'Click North, South, East, or West stand around the arena.'}
+              : 'Colored sections have available seats; grey sections are sold out.'}
           </p>
         </div>
 
-        {(selectedStand || activeSection) && (
+        {activeSection && (
           <button
             type="button"
-            onClick={() => {
-              if (activeSection) {
-                setSelectedSectionId(null);
-              } else {
-                setSelectedStand(null);
-              }
-            }}
+            onClick={() => setSelectedSectionId(null)}
             className="inline-flex items-center gap-2 rounded-xl border border-[#343A40] bg-[#171A1D] px-3.5 py-2 text-xs font-semibold text-[#F4EFE6] hover:bg-[#262B30] cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-[#E66A3D]" />
-            {activeSection ? 'Back to Tiers' : 'Back to Stadium'}
+            Back to Stadium
           </button>
         )}
       </div>
 
-      {/* Seat Status Legend */}
+      {/* Legend */}
       <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#B9C0B5]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded border border-[#3E454D] bg-[#252A30]" />
-          Available
-        </span>
-        <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded bg-[#E66A3D]" />
-          Selected
+          Lower Tier
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded bg-[#D7B56D]" />
-          Held by You
+          Upper Tier
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-[#4A5058]" />
-          Held by Other
+          <span className="h-3 w-3 rounded bg-[#3A3F45]" />
+          Sold Out
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-[#14171A] border border-[#272B30] opacity-50" />
-          Booked
+          <span className="h-3 w-3 rounded border border-[#E66A3D] bg-[#E66A3D]/30" />
+          Selected
         </span>
       </div>
 
       <AnimatePresence mode="wait">
-        {!selectedStand && (
+        {!activeSection ? (
           <motion.div
-            key="stadium-overview"
+            key="ring-overview"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="mt-6"
+            className="mt-6 grid gap-6 lg:grid-cols-12 items-center"
           >
-            {/* Circular/Oval Stadium Layout */}
-            <div className="mx-auto max-w-xl rounded-3xl border border-[#272B30] bg-[#15181B] p-5">
-              <div className="grid grid-cols-3 gap-3 items-center">
-                <div />
-                <button
-                  type="button"
-                  onClick={() => setSelectedStand('NORTH')}
-                  className="rounded-t-3xl border border-[#343A40] bg-[#1E2226] py-4 px-3 text-center hover:border-[#E66A3D] transition-colors cursor-pointer"
-                >
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#F4EFE6]">
-                    North Stand
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#D7B56D]">
-                    {getStandStats('NORTH').available} seats free
-                  </p>
-                </button>
-                <div />
+            {/* Circular Concentric Ring SVG */}
+            <div className="lg:col-span-7 flex justify-center">
+              <svg
+                viewBox="0 0 420 420"
+                className="w-full max-w-[380px] h-auto"
+                role="img"
+                aria-label="Interactive circular stadium map"
+              >
+                {/* Center Pitch / Stage */}
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="82"
+                  fill={isSports ? '#26422C' : '#2A1F1B'}
+                  stroke={isSports ? '#4C7A56' : '#E66A3D'}
+                  strokeWidth="2.5"
+                />
+                {isSports ? (
+                  <rect
+                    x="198"
+                    y="175"
+                    width="24"
+                    height="70"
+                    rx="3"
+                    fill="#9C7A4C"
+                    opacity="0.85"
+                  />
+                ) : (
+                  <text
+                    x="210"
+                    y="214"
+                    textAnchor="middle"
+                    fill="#F4EFE6"
+                    fontSize="12"
+                    fontWeight="700"
+                    letterSpacing="2"
+                  >
+                    STAGE
+                  </text>
+                )}
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedStand('WEST')}
-                  className="rounded-l-3xl border border-[#343A40] bg-[#1E2226] py-10 px-2 text-center hover:border-[#E66A3D] transition-colors cursor-pointer"
-                >
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#F4EFE6]">
-                    West
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#D7B56D]">
-                    {getStandStats('WEST').available} free
-                  </p>
-                </button>
+                {/* Concentric Stand Wedges */}
+                {sections.map((sec) => {
+                  const stand = STAND_ANGLES[(sec.section_type || '').toUpperCase()];
+                  if (!stand) return null;
+                  const isUpper = (sec.tier || '').toUpperCase() === 'UPPER';
+                  const rInner = isUpper ? 148 : 98;
+                  const rOuter = isUpper ? 192 : 142;
+                  const path = describeArcWedge(
+                    210,
+                    210,
+                    rInner,
+                    rOuter,
+                    stand.start,
+                    stand.end
+                  );
+                  const secSeats = seatsBySection.get(String(sec.section_id)) || [];
+                  const available = secSeats.filter(
+                    (s) => (s.effective_status || s.status) === 'AVAILABLE'
+                  ).length;
+                  const isSoldOut = available === 0;
+                  const fill = isSoldOut
+                    ? '#2F343A'
+                    : TIER_COLORS[sec.tier] || '#E66A3D';
 
-                {/* Central Arena / Playing Field */}
-                <div
-                  className={cn(
-                    'flex flex-col items-center justify-center rounded-full border-2 py-10 px-3 text-center',
-                    isSports
-                      ? 'border-[#3E5C48] bg-[#1C2820]'
-                      : 'border-[#E66A3D]/60 bg-[#261D19]'
-                  )}
-                >
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D7B56D]">
-                    {isSports ? 'Playing Field' : 'Center Stage'}
-                  </span>
-                  <span className="mt-1 text-[10px] text-[#B9C0B5]">
-                    {isSports ? 'Oval Ground' : '360° Arena'}
-                  </span>
-                </div>
+                  const midAngle = (stand.start + stand.end) / 2;
+                  const labelPos = polarToCartesian(
+                    210,
+                    210,
+                    (rInner + rOuter) / 2,
+                    midAngle
+                  );
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedStand('EAST')}
-                  className="rounded-r-3xl border border-[#343A40] bg-[#1E2226] py-10 px-2 text-center hover:border-[#E66A3D] transition-colors cursor-pointer"
-                >
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#F4EFE6]">
-                    East
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#D7B56D]">
-                    {getStandStats('EAST').available} free
-                  </p>
-                </button>
+                  return (
+                    <g
+                      key={sec.section_id}
+                      onClick={() => !isSoldOut && setSelectedSectionId(sec.section_id)}
+                      className={isSoldOut ? 'cursor-not-allowed' : 'cursor-pointer'}
+                    >
+                      <path
+                        d={path}
+                        fill={fill}
+                        fillOpacity={isSoldOut ? 0.55 : 0.85}
+                        stroke="#171A1D"
+                        strokeWidth="2"
+                        className="transition-opacity hover:opacity-100"
+                      />
+                      <text
+                        x={labelPos.x}
+                        y={labelPos.y + 3}
+                        textAnchor="middle"
+                        fill={isSoldOut ? '#8C938B' : '#171A1D'}
+                        fontSize="9"
+                        fontWeight="700"
+                      >
+                        {formatEventPrice(sec.price)}
+                      </text>
+                    </g>
+                  );
+                })}
 
-                <div />
-                <button
-                  type="button"
-                  onClick={() => setSelectedStand('SOUTH')}
-                  className="rounded-b-3xl border border-[#343A40] bg-[#1E2226] py-4 px-3 text-center hover:border-[#E66A3D] transition-colors cursor-pointer"
-                >
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#F4EFE6]">
-                    South Stand
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#D7B56D]">
-                    {getStandStats('SOUTH').available} seats free
-                  </p>
-                </button>
-                <div />
-              </div>
+                {/* Cardinal Labels */}
+                <text x="210" y="14" textAnchor="middle" fill="#B9C0B5" fontSize="10" fontWeight="700">NORTH</text>
+                <text x="210" y="412" textAnchor="middle" fill="#B9C0B5" fontSize="10" fontWeight="700">SOUTH</text>
+                <text x="404" y="214" textAnchor="middle" fill="#B9C0B5" fontSize="10" fontWeight="700">EAST</text>
+                <text x="16" y="214" textAnchor="middle" fill="#B9C0B5" fontSize="10" fontWeight="700">WEST</text>
+              </svg>
             </div>
-          </motion.div>
-        )}
 
-        {selectedStand && !activeSection && (
-          <motion.div
-            key="tier-select"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="mt-6 grid gap-4 sm:grid-cols-2"
-          >
-            {standSections.map((sec) => {
-              const secSeats = seatsBySection.get(String(sec.section_id)) || [];
-              const avail = secSeats.filter(
-                (s) => (s.effective_status || s.status) === 'AVAILABLE'
-              ).length;
-              return (
-                <button
-                  key={sec.section_id}
-                  type="button"
-                  onClick={() => setSelectedSectionId(sec.section_id)}
-                  className="rounded-2xl border border-[#343A40] bg-[#15181B] p-6 text-left hover:border-[#E66A3D] transition-colors cursor-pointer"
-                >
-                  <span className="rounded-full bg-[#D7B56D]/15 px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#D7B56D]">
-                    {sec.tier} TIER
-                  </span>
-                  <h3 className="mt-3 text-lg font-bold text-[#F4EFE6]">
-                    {sec.section_name}
-                  </h3>
-                  <div className="mt-3 flex items-center justify-between text-xs text-[#B9C0B5]">
-                    <span className="font-semibold text-[#D7B56D]">
+            {/* Section List */}
+            <div className="lg:col-span-5 space-y-2 max-h-[380px] overflow-y-auto pr-1">
+              {sections.map((sec) => {
+                const secSeats = seatsBySection.get(String(sec.section_id)) || [];
+                const available = secSeats.filter(
+                  (s) => (s.effective_status || s.status) === 'AVAILABLE'
+                ).length;
+                const isSoldOut = available === 0;
+
+                return (
+                  <button
+                    key={sec.section_id}
+                    type="button"
+                    disabled={isSoldOut}
+                    onClick={() => setSelectedSectionId(sec.section_id)}
+                    className={cn(
+                      'w-full flex items-center justify-between rounded-xl border p-3 text-left transition-colors',
+                      isSoldOut
+                        ? 'border-[#272B30] bg-[#16191D] opacity-55 cursor-not-allowed'
+                        : 'border-[#2E3339] bg-[#15181B] hover:border-[#E66A3D] cursor-pointer'
+                    )}
+                  >
+                    <div>
+                      <p className="text-xs font-bold text-[#F4EFE6]">
+                        {sec.section_name}
+                      </p>
+                      <p className="text-[11px] text-[#B9C0B5]">
+                        {isSoldOut ? 'Sold Out' : `${available} seats available`}
+                      </p>
+                    </div>
+                    <span className="text-sm font-bold text-[#D7B56D]">
                       {formatEventPrice(sec.price)}
                     </span>
-                    <span>
-                      {avail} / {secSeats.length} available
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
+                  </button>
+                );
+              })}
+            </div>
           </motion.div>
-        )}
-
-        {activeSection && (
+        ) : (
           <motion.div
             key="seat-grid"
             initial={{ opacity: 0, scale: 0.98 }}
@@ -277,7 +295,6 @@ export function StadiumVenueMap({
                     disabled={!isAvailable}
                     onClick={() => onToggleSeat(seat)}
                     aria-pressed={isSelected}
-                    aria-label={`Seat ${seat.seat_code}, ${eff}`}
                     className={cn(
                       'flex h-11 items-center justify-center rounded-lg border text-[11px] font-semibold transition-all',
                       isHeldByMe &&
