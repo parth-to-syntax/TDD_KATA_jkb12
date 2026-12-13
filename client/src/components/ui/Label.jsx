@@ -5,7 +5,7 @@ export function Label({ className, htmlFor, children, ...props }) {
     <label
       htmlFor={htmlFor}
       className={cn(
-        'block text-sm font-medium text-slate-200 mb-1.5',
+        'block text-xs font-semibold uppercase tracking-wider text-[#B9C0B5] mb-2',
         className
       )}
       {...props}
