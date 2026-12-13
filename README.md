@@ -1,6 +1,44 @@
 # KATA — Event Ticket Booking System
 
-**KATA** is a full-stack Event Ticket Booking System built with **React + Vite + Tailwind CSS**, **Node.js + Express**, and **PostgreSQL (Neon)**, deployed with **Vercel** (frontend) and **AWS Lambda + API Gateway + SQS** (backend).
+> *Every moment deserves a front-row seat.*
+
+**KATA** is a full-stack, production-deployed Event Ticket Booking Platform built with **React + Vite + Tailwind CSS**, **Node.js + Express**, **PostgreSQL (Neon)**, and **Upstash Redis**, deployed on **Vercel** (frontend) and **AWS Lambda + API Gateway + SQS** (backend).
+
+Designed and built using **Test-Driven Development (TDD)** and a strict layered architecture (`Routes → Controllers → Services → Repositories → PostgreSQL`), KATA goes beyond basic CRUD to solve real-world ticketing challenges: concurrent seat contention, temporary 10-minute holds, integer-paise financial calculations, and category-specific interactive venue maps.
+
+---
+
+## What We Implemented & How It Works
+
+### 1. Cinematic 3D Entry & District-Inspired Monochrome UI
+- **3D Multi-Layer Rolled Film Tunnel (`/`)**: Built with **GSAP + ScrollTrigger** and CSS 3D transforms (`perspective`, `translateZ`, `rotateX/Y/Z`). Scrolling pins the viewport and flies the camera through staggered cinema film-reel layers before revealing KATA's feature showcase.
+- **Floating Glass Navbar & Manrope Typography**: Translucent `backdrop-filter: blur(20px)` floating header with animated active route pills and a circular user avatar dropdown.
+- **Auth Pages (`/login`, `/register`)**: Interactive **Galaxy** WebGL starfield background, `HttpOnly` cookie + `Bearer` JWT authentication, and **Quick Demo Access** buttons (`Login as User` & `Login as Admin`) for instant evaluation.
+
+### 2. Category-Specific Interactive Venue Maps (`/events/:id`)
+- **Concerts & Sports (`STADIUM`)**: A concentric circular/oval SVG stadium with **North, South, East, West** stands and **Lower / Upper Tier** arcs. Available sections are highlighted while sold-out sections render in muted grey. Clicking a tier zooms into its seat grid with a directional stage/pitch indicator.
+- **Theatre & Conferences (`AUDITORIUM`)**: A dense rectangular auditorium layout with **continuous alphabetical row labels** (`A, B, C, D...`), numeric seat numbers, and center aisles—allowing direct seat selection without zoom.
+- **Live Seat States**: Every seat reflects real-time PostgreSQL + hold state (`AVAILABLE`, `SELECTED`, `HELD_BY_ME`, `HELD_BY_OTHER`, `BOOKED`).
+
+### 3. 10-Minute Seat Holds & Persistent Cart (`/cart`)
+- Selecting seats does **not** immediately confirm a booking. Instead, `POST /api/events/:id/holds` acquires a **10-minute hold** in `seat_holds` using PostgreSQL `FOR UPDATE` row locking.
+- Expired holds are automatically reclaimed, and `/cart` displays a live `MM:SS` countdown with instant hold release (`DELETE /api/holds/:id`).
+
+### 4. Integer-Paise Pricing, Coupons, GST & Checkout (`/checkout`)
+- **Zero Floating-Point Drift**: `PricingService` calculates all amounts in **integer paise**:
+  - Ticket Subtotal + Configurable Convenience Fee (`₹50`) + Configurable GST (`18%`) − Coupon Discount − Bank Card Offer Discount.
+- **Coupons & Bank Offers**: Validates `FIRST100`, `KATA10`, and `WELCOME` against active dates, minimum order value, total usage limits, and per-user redemption limits.
+- **Multi-Method Payment & Real Scannable QR**: Tabbed payment UI (UPI, Debit/Credit Card, Wallets, Net Banking, Pay Later). Selecting UPI generates a real scannable QR code (`qrcode`) encoding `Pay Rs <amount>`.
+- **Transactional Confirmation (`POST /api/checkout/confirm`)**: Locks seats, revalidates holds/coupons/offers, writes an immutable price snapshot to `bookings`, marks seats `BOOKED`, records `coupon_redemptions`, and releases holds in a single atomic transaction.
+
+### 5. My Bookings, Printable PDF Tickets & Admin Dashboard
+- **My Bookings (`/bookings`)**: View booking references (`KATA-XXXXXX`), seat codes, price breakdowns, **Print / Save PDF** tickets (`@media print`), and owner-only pre-event cancellation (`POST /api/bookings/:id/cancel`) that atomically releases seats.
+- **Admin Dashboard (`/admin`)**: Role-protected (`ADMIN` only) interface to create, edit, soft/hard-delete, and add seats to events.
+
+### 6. Performance, Cloud & CI/CD Security
+- **Upstash Redis (`@upstash/redis`)**: Serverless HTTP REST caching on `GET /api/events` (60s TTL, invalidated on admin mutations).
+- **AWS Serverless (`serverless.yml`)**: API Gateway HTTP API, `api` Lambda (`serverless-http`), and `bookingWorker` Lambda consuming **Amazon SQS** (`BookingNotificationsQueue` + DLQ).
+- **GitHub Actions CI/CD (`.github/workflows/ci-security.yml`)**: Runs backend Vitest suite, frontend lint/build, `npm audit --omit=dev`, **Gitleaks** secret scanning, and **CodeQL** static analysis on every push.
 
 ---
 
@@ -11,6 +49,7 @@ flowchart TD
     User["User Browser (Desktop / Mobile)"] --> Vercel["React + Vite SPA (Vercel)"]
     Vercel -->|"HTTPS /api/* (JWT Cookie & Bearer)"| APIGW["AWS API Gateway (HTTP API)"]
     APIGW -->|"Proxy"| ApiLambda["AWS Lambda: api (Express + serverless-http)"]
+    ApiLambda -->|"REST Cache (60s TTL)"| Redis["Upstash Redis"]
     ApiLambda -->|"Parameterized SQL & Transactions"| Neon["Neon PostgreSQL (Cloud)"]
     ApiLambda -->|"Enqueue Post-Booking Events"| SQS["Amazon SQS: BookingNotificationsQueue"]
     SQS -->|"Batch Trigger"| WorkerLambda["AWS Lambda: bookingWorker"]
@@ -48,19 +87,9 @@ sequenceDiagram
 
 ---
 
-## Tech Stack
-
-- **Frontend**: React 19, Vite 8, Tailwind CSS v4, React Router, Motion, Lucide Icons, `qrcode`
-- **Backend**: Node.js, Express, `pg` (node-postgres), `bcrypt`, `jsonwebtoken`, `helmet`, `express-rate-limit`, `cookie-parser`, `serverless-http`
-- **Database**: PostgreSQL hosted on Neon
-- **Testing**: Vitest + Supertest
-- **Cloud**: Vercel (Frontend), AWS Lambda + HTTP API + SQS (Backend via Serverless Framework)
-
----
-
 ## Commands Reference
 
-### 1. Backend Setup, Migrations & Seeding
+### Local Setup, Migrations & Seeding
 ```bash
 cd server
 npm install
@@ -68,59 +97,29 @@ node src/db/migrate.js
 node src/db/seedAll.js
 ```
 
-### 2. Run Locally
+### Run Locally
 ```bash
 # Terminal 1 — Backend (http://localhost:5003)
-cd server
-npm run dev
+cd server && npm run dev
 
 # Terminal 2 — Frontend (http://localhost:5173)
-cd client
-npm install
-npm run dev
+cd client && npm install && npm run dev
 ```
 
-### 3. Run Tests & Production Build
+### Tests & Production Build
 ```bash
 # Backend TDD suite (36 tests across 4 suites)
-cd server
-npm test
+cd server && npm test
 
 # Frontend lint & production build
-cd client
-npm run lint
-npm run build
+cd client && npm run lint && npm run build
 ```
 
-### 4. Deploy Backend to AWS (`ap-south-1`)
+### Deploy Backend to AWS (`ap-south-1`)
 ```bash
 cd server
 set -a && source .env && set +a
 serverless deploy --stage prod --region ap-south-1
-```
-
-### 5. Verify Live AWS Endpoints
-```bash
-curl https://e9jgajoei4.execute-api.ap-south-1.amazonaws.com/health
-curl https://e9jgajoei4.execute-api.ap-south-1.amazonaws.com/health/db
-```
-
----
-
-## Environment Variables
-
-### `server/.env`
-```env
-DATABASE_URL=your_neon_postgresql_connection_string
-PORT=5003
-CORS_ORIGIN=https://eventbooking-ashy.vercel.app,http://localhost:5173
-JWT_SECRET=your_jwt_secret
-JWT_EXPIRES_IN=1d
-```
-
-### Vercel (Frontend)
-```env
-VITE_API_URL=https://e9jgajoei4.execute-api.ap-south-1.amazonaws.com
 ```
 
 ---
@@ -131,6 +130,6 @@ VITE_API_URL=https://e9jgajoei4.execute-api.ap-south-1.amazonaws.com
 - **How AI Was Used**:
   - Audited the Neon PostgreSQL schema and designed incremental migrations (`venue_sections`, `event_seats`, `seat_holds`, `coupons`, `coupon_redemptions`, `payment_offers`, `tax_settings`).
   - Wrote Vitest + Supertest TDD suites (`auth.test.js`, `events.test.js`, `bookings.test.js`, `pricing.test.js`) before implementing services and repositories.
-  - Built the District-inspired monochrome UI, floating glass navbar, circular SVG stadium map, dense auditorium map, real scannable QR code, and printable PDF tickets.
-  - Configured `serverless.yml`, `src/lambda.js`, and `src/workers/bookingWorker.js` and deployed the backend to AWS.
+  - Built the 3D film-tunnel landing page, District-inspired monochrome UI, floating glass navbar, circular SVG stadium map, auditorium seat grid, real scannable QR code, and printable PDF tickets.
+  - Configured Upstash Redis caching, AWS Lambda + SQS (`serverless.yml`), and GitHub Actions CI/CD security scanning.
 - **Reflection**: Using AI in a structured TDD loop accelerated full-stack delivery while keeping database transactions, concurrency locking, and pricing calculations verifiable through automated tests.
