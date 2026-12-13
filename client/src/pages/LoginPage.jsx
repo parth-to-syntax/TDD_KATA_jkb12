@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { BrandLogo } from '../components/BrandLogo';
+import LightRays from '../components/LightRays';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
@@ -56,17 +57,39 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-12 bg-[#171A1D] text-[#F4EFE6]">
-      {/* Editorial Photography Panel (Desktop) */}
-      <div className="relative hidden lg:flex lg:col-span-6 flex-col justify-between overflow-hidden border-r border-[#272B30] p-12">
-        <img
-          src={LOGIN_HERO_IMAGE}
-          alt="Live concert stage illuminated in warm amber and charcoal tones"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
-        />
+    <div className="min-h-screen grid lg:grid-cols-12 bg-[#080808] text-[#F5F5F5]">
+      {/* Editorial LightRays Panel (Desktop) */}
+      <div className="relative hidden lg:flex lg:col-span-6 flex-col justify-between overflow-hidden border-r border-[#292929] bg-[#111315] p-12">
+        <div className="absolute inset-0">
+          <LightRays
+            raysOrigin="top-center"
+            raysColor="#ffffff"
+            raysSpeed={1}
+            lightSpread={0.55}
+            rayLength={3}
+            glow={0.6}
+            haze={0.25}
+            followMouse
+            mouseInfluence={0.1}
+            rayDensity={1}
+            tilt={0}
+            raySharpness={0.35}
+            atmosphere={1}
+            intensity={1}
+            fadeDistance={1}
+            saturation={1}
+            noiseAmount={0}
+            distortion={0}
+            pulsating={false}
+            cursorShadow
+            clickPulse
+            intro
+            lightMode={false}
+          />
+        </div>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#171A1D] via-[#171A1D]/65 to-[#171A1D]/40"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/50"
         />
 
         <div className="relative z-10">
@@ -74,17 +97,17 @@ export function LoginPage() {
         </div>
 
         <div className="relative z-10 max-w-md">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D7B56D]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E5E5E5]">
             Editorial Ticketing
           </p>
-          <h2 className="mt-3 text-4xl font-bold leading-tight text-[#F4EFE6]">
+          <h2 className="mt-3 text-4xl font-bold leading-tight text-[#F5F5F5]">
             Front-row access to{' '}
-            <span className="font-editorial italic font-normal text-[#F4EFE6]">
+            <span className="font-editorial italic font-normal text-[#F5F5F5]">
               unforgettable
             </span>{' '}
             nights.
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#B9C0B5]">
+          <p className="mt-4 text-sm leading-relaxed text-[#929292]">
             Concerts, intimate theatre, championship finals, and design summits—curated
             in one place.
           </p>
@@ -105,8 +128,8 @@ export function LoginPage() {
 
           <Card className="p-6 sm:p-8">
             <div className="mb-6">
-              <h1 className="text-2xl font-bold text-[#F4EFE6]">Sign in</h1>
-              <p className="mt-1.5 text-sm text-[#B9C0B5]">
+              <h1 className="text-2xl font-bold text-[#F5F5F5]">Sign in</h1>
+              <p className="mt-1.5 text-sm text-[#929292]">
                 Enter your credentials to access your KATA account.
               </p>
             </div>
@@ -114,9 +137,9 @@ export function LoginPage() {
             {error && (
               <div
                 role="alert"
-                className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#E66A3D]/40 bg-[#E66A3D]/10 px-3.5 py-3 text-sm text-[#F4EFE6]"
+                className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#F5F5F5]/40 bg-[#F5F5F5]/10 px-3.5 py-3 text-sm text-[#F5F5F5]"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E66A3D]" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F5F5F5]" />
                 <span>{error}</span>
               </div>
             )}
@@ -158,7 +181,7 @@ export function LoginPage() {
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     aria-pressed={showPassword}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#B9C0B5] hover:bg-[#2A2F35] hover:text-[#F4EFE6] cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#929292] hover:bg-[#292929] hover:text-[#F5F5F5] cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -177,11 +200,11 @@ export function LoginPage() {
               </Button>
             </form>
 
-            <p className="mt-6 text-center text-sm text-[#B9C0B5]">
+            <p className="mt-6 text-center text-sm text-[#929292]">
               New to KATA?{' '}
               <Link
                 to="/register"
-                className="font-semibold text-[#E66A3D] hover:text-[#ed7b52] transition-colors"
+                className="font-semibold text-[#F5F5F5] hover:text-[#E5E5E5] transition-colors"
               >
                 Create an account
               </Link>

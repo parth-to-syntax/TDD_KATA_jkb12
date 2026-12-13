@@ -3,15 +3,15 @@ import { cn } from '../../lib/utils';
 
 const variants = {
   primary:
-    'bg-[#E66A3D] text-[#171A1D] font-semibold hover:bg-[#ed7b52] active:bg-[#d55c31] shadow-lg shadow-[#E66A3D]/15',
+    'bg-[#F5F5F5] text-[#080808] font-semibold hover:bg-[#E5E5E5] active:bg-[#D4D4D4] shadow-lg shadow-[#F5F5F5]/15',
   secondary:
-    'bg-[#23272C] text-[#F4EFE6] hover:bg-[#2C3137] border border-[#343A40]',
+    'bg-[#181818] text-[#F5F5F5] hover:bg-[#2C3137] border border-[#292929]',
   ivory:
-    'bg-[#F4EFE6] text-[#171A1D] font-semibold hover:bg-[#ebe3d5]',
+    'bg-[#F5F5F5] text-[#080808] font-semibold hover:bg-[#ebe3d5]',
   ghost:
-    'bg-transparent text-[#B9C0B5] hover:bg-[#23272C] hover:text-[#F4EFE6]',
+    'bg-transparent text-[#929292] hover:bg-[#181818] hover:text-[#F5F5F5]',
   outline:
-    'bg-transparent border border-[#343A40] text-[#F4EFE6] hover:bg-[#23272C]',
+    'bg-transparent border border-[#292929] text-[#F5F5F5] hover:bg-[#181818]',
 };
 
 const sizes = {
@@ -39,7 +39,7 @@ export const Button = forwardRef(
         type={type}
         disabled={disabled}
         className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E66A3D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171A1D] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer',
+          'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] disabled:cursor-not-allowed disabled:opacity-55 cursor-pointer',
           variants[variant],
           sizes[size],
           className

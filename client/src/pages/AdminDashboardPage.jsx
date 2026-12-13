@@ -236,16 +236,16 @@ export function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#171A1D] text-[#F4EFE6]">
+    <div className="min-h-screen flex flex-col bg-[#080808] text-[#F5F5F5]">
       <Navbar />
 
       <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-        <div className="flex flex-col gap-4 border-b border-[#272B30] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4 border-b border-[#292929] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="inline-flex rounded-full border border-[#D7B56D]/30 bg-[#D7B56D]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#D7B56D]">
+            <span className="inline-flex rounded-full border border-[#E5E5E5]/30 bg-[#E5E5E5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#E5E5E5]">
               Admin Control Center
             </span>
-            <h1 className="mt-3 text-3xl font-bold text-[#F4EFE6]">
+            <h1 className="mt-3 text-3xl font-bold text-[#F5F5F5]">
               KATA Event Management
             </h1>
           </div>
@@ -278,28 +278,28 @@ export function AdminDashboardPage() {
         {/* Overview Stats */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card className="p-5">
-            <p className="text-xs uppercase tracking-wider text-[#B9C0B5]">Total Events</p>
-            <p className="mt-2 text-2xl font-bold text-[#F4EFE6]">{stats.total}</p>
+            <p className="text-xs uppercase tracking-wider text-[#929292]">Total Events</p>
+            <p className="mt-2 text-2xl font-bold text-[#F5F5F5]">{stats.total}</p>
           </Card>
           <Card className="p-5">
-            <p className="text-xs uppercase tracking-wider text-[#B9C0B5]">Active Events</p>
-            <p className="mt-2 text-2xl font-bold text-[#D7B56D]">{stats.active}</p>
+            <p className="text-xs uppercase tracking-wider text-[#929292]">Active Events</p>
+            <p className="mt-2 text-2xl font-bold text-[#E5E5E5]">{stats.active}</p>
           </Card>
           <Card className="p-5">
-            <p className="text-xs uppercase tracking-wider text-[#B9C0B5]">Total Capacity</p>
-            <p className="mt-2 text-2xl font-bold text-[#F4EFE6]">{stats.totalCapacity}</p>
+            <p className="text-xs uppercase tracking-wider text-[#929292]">Total Capacity</p>
+            <p className="mt-2 text-2xl font-bold text-[#F5F5F5]">{stats.totalCapacity}</p>
           </Card>
           <Card className="p-5">
-            <p className="text-xs uppercase tracking-wider text-[#B9C0B5]">Available Seats</p>
-            <p className="mt-2 text-2xl font-bold text-[#E66A3D]">{stats.availableSeats}</p>
+            <p className="text-xs uppercase tracking-wider text-[#929292]">Available Seats</p>
+            <p className="mt-2 text-2xl font-bold text-[#F5F5F5]">{stats.availableSeats}</p>
           </Card>
         </div>
 
         {/* Create / Edit Event Form */}
         {activeTab === 'create' && (
           <Card className="mt-8 p-6 sm:p-8">
-            <div className="flex items-center justify-between border-b border-[#272B30] pb-4">
-              <h2 className="text-xl font-bold text-[#F4EFE6]">
+            <div className="flex items-center justify-between border-b border-[#292929] pb-4">
+              <h2 className="text-xl font-bold text-[#F5F5F5]">
                 {editingId ? 'Edit Event' : 'Create New Event'}
               </h2>
               {editingId && (
@@ -312,9 +312,9 @@ export function AdminDashboardPage() {
             {formError && (
               <div
                 role="alert"
-                className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#E66A3D]/40 bg-[#E66A3D]/10 px-4 py-3 text-sm text-[#F4EFE6]"
+                className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#F5F5F5]/40 bg-[#F5F5F5]/10 px-4 py-3 text-sm text-[#F5F5F5]"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E66A3D]" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F5F5F5]" />
                 <span>{formError}</span>
               </div>
             )}
@@ -348,7 +348,7 @@ export function AdminDashboardPage() {
                   id="evt-category"
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="flex h-11 w-full rounded-xl border border-[#2E3339] bg-[#121518] px-3.5 text-sm text-[#F4EFE6] focus-visible:outline-none focus-visible:border-[#E66A3D]"
+                  className="flex h-11 w-full rounded-xl border border-[#292929] bg-[#111111] px-3.5 text-sm text-[#F5F5F5] focus-visible:outline-none focus-visible:border-[#F5F5F5]"
                 >
                   {ADMIN_CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -380,7 +380,7 @@ export function AdminDashboardPage() {
                   id="evt-city"
                   value={form.city}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  className="flex h-11 w-full rounded-xl border border-[#2E3339] bg-[#121518] px-3.5 text-sm text-[#F4EFE6] focus-visible:outline-none focus-visible:border-[#E66A3D]"
+                  className="flex h-11 w-full rounded-xl border border-[#292929] bg-[#111111] px-3.5 text-sm text-[#F5F5F5] focus-visible:outline-none focus-visible:border-[#F5F5F5]"
                 >
                   {INDIAN_CITIES.map((city) => (
                     <option key={city} value={city}>
@@ -473,7 +473,7 @@ export function AdminDashboardPage() {
                   placeholder="Describe the event experience..."
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full rounded-xl border border-[#2E3339] bg-[#121518] p-3.5 text-sm text-[#F4EFE6] placeholder:text-[#6C737A] focus-visible:outline-none focus-visible:border-[#E66A3D]"
+                  className="w-full rounded-xl border border-[#292929] bg-[#111111] p-3.5 text-sm text-[#F5F5F5] placeholder:text-[#737373] focus-visible:outline-none focus-visible:border-[#F5F5F5]"
                 />
               </div>
 
@@ -500,7 +500,7 @@ export function AdminDashboardPage() {
           <Card className="mt-8 overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#272B30] bg-[#15181B] text-xs uppercase tracking-wider text-[#B9C0B5]">
+                <thead className="border-b border-[#292929] bg-[#111111] text-xs uppercase tracking-wider text-[#929292]">
                   <tr>
                     <th className="px-5 py-3.5">Event</th>
                     <th className="px-4 py-3.5">Code</th>
@@ -516,34 +516,34 @@ export function AdminDashboardPage() {
                 <tbody className="divide-y divide-[#25292E]">
                   {loading ? (
                     <tr>
-                      <td colSpan={9} className="px-5 py-10 text-center text-[#B9C0B5]">
+                      <td colSpan={9} className="px-5 py-10 text-center text-[#929292]">
                         Loading events...
                       </td>
                     </tr>
                   ) : events.length === 0 ? (
                     <tr>
-                      <td colSpan={9} className="px-5 py-10 text-center text-[#B9C0B5]">
+                      <td colSpan={9} className="px-5 py-10 text-center text-[#929292]">
                         No events found. Create your first event above.
                       </td>
                     </tr>
                   ) : (
                     events.map((event) => (
-                      <tr key={event.event_id} className="hover:bg-[#23272C]/50">
-                        <td className="px-5 py-4 font-semibold text-[#F4EFE6]">
+                      <tr key={event.event_id} className="hover:bg-[#181818]/50">
+                        <td className="px-5 py-4 font-semibold text-[#F5F5F5]">
                           {event.name}
                         </td>
-                        <td className="px-4 py-4 font-mono text-xs text-[#D7B56D]">
+                        <td className="px-4 py-4 font-mono text-xs text-[#E5E5E5]">
                           {event.event_code}
                         </td>
-                        <td className="px-4 py-4 text-[#B9C0B5]">{event.category}</td>
-                        <td className="px-4 py-4 text-[#B9C0B5]">{event.city || '—'}</td>
-                        <td className="px-4 py-4 text-xs text-[#B9C0B5]">
+                        <td className="px-4 py-4 text-[#929292]">{event.category}</td>
+                        <td className="px-4 py-4 text-[#929292]">{event.city || '—'}</td>
+                        <td className="px-4 py-4 text-xs text-[#929292]">
                           {formatEventDate(event.event_datetime)}
                         </td>
-                        <td className="px-4 py-4 text-[#F4EFE6]">
+                        <td className="px-4 py-4 text-[#F5F5F5]">
                           {event.available_seats} / {event.total_seats}
                         </td>
-                        <td className="px-4 py-4 font-semibold text-[#D7B56D]">
+                        <td className="px-4 py-4 font-semibold text-[#E5E5E5]">
                           {formatEventPrice(event.price)}
                         </td>
                         <td className="px-4 py-4">
@@ -551,8 +551,8 @@ export function AdminDashboardPage() {
                             className={cn(
                               'rounded-full px-2.5 py-0.5 text-xs font-semibold',
                               event.status === 'ACTIVE'
-                                ? 'bg-[#B9C0B5]/15 text-[#B9C0B5]'
-                                : 'bg-[#2A2F35] text-[#8C938B]'
+                                ? 'bg-[#929292]/15 text-[#929292]'
+                                : 'bg-[#292929] text-[#929292]'
                             )}
                           >
                             {event.status}
@@ -564,7 +564,7 @@ export function AdminDashboardPage() {
                               type="button"
                               onClick={() => handleAddSeats(event)}
                               title="Add Seats"
-                              className="rounded-lg p-1.5 text-[#D7B56D] hover:bg-[#2A2F35] cursor-pointer"
+                              className="rounded-lg p-1.5 text-[#E5E5E5] hover:bg-[#292929] cursor-pointer"
                             >
                               <PlusCircle className="h-4 w-4" />
                             </button>
@@ -572,7 +572,7 @@ export function AdminDashboardPage() {
                               type="button"
                               onClick={() => handleStartEdit(event)}
                               title="Edit Event"
-                              className="rounded-lg p-1.5 text-[#B9C0B5] hover:bg-[#2A2F35] hover:text-[#F4EFE6] cursor-pointer"
+                              className="rounded-lg p-1.5 text-[#929292] hover:bg-[#292929] hover:text-[#F5F5F5] cursor-pointer"
                             >
                               <Edit3 className="h-4 w-4" />
                             </button>
@@ -580,7 +580,7 @@ export function AdminDashboardPage() {
                               type="button"
                               onClick={() => handleDelete(event)}
                               title="Delete Event"
-                              className="rounded-lg p-1.5 text-[#E66A3D] hover:bg-[#E66A3D]/10 cursor-pointer"
+                              className="rounded-lg p-1.5 text-[#F5F5F5] hover:bg-[#F5F5F5]/10 cursor-pointer"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>

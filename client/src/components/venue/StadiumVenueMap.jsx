@@ -12,8 +12,8 @@ const STAND_ANGLES = {
 };
 
 const TIER_COLORS = {
-  LOWER: '#E66A3D',
-  UPPER: '#D7B56D',
+  LOWER: '#F5F5F5',
+  UPPER: '#E5E5E5',
 };
 
 function polarToCartesian(cx, cy, r, angleDeg) {
@@ -68,17 +68,17 @@ export function StadiumVenueMap({
     : [];
 
   return (
-    <div className="rounded-2xl border border-[#2A2F35] bg-[#1E2226] p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#272B30] pb-4">
+    <div className="rounded-2xl border border-[#292929] bg-[#111111] p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#292929] pb-4">
         <div>
-          <h2 className="text-lg font-bold text-[#F4EFE6]">
+          <h2 className="text-lg font-bold text-[#F5F5F5]">
             {activeSection
               ? activeSection.section_name
               : isSports
               ? 'Stadium Overview — Select a Section'
               : 'Arena Overview — Select a Section'}
           </h2>
-          <p className="text-xs text-[#B9C0B5]">
+          <p className="text-xs text-[#929292]">
             {activeSection
               ? 'Select available seats below, then add them to your cart.'
               : 'Colored sections have available seats; grey sections are sold out.'}
@@ -89,22 +89,22 @@ export function StadiumVenueMap({
           <button
             type="button"
             onClick={() => setSelectedSectionId(null)}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#343A40] bg-[#171A1D] px-3.5 py-2 text-xs font-semibold text-[#F4EFE6] hover:bg-[#262B30] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#080808] px-3.5 py-2 text-xs font-semibold text-[#F5F5F5] hover:bg-[#181818] cursor-pointer"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-[#E66A3D]" />
+            <ArrowLeft className="h-3.5 w-3.5 text-[#F5F5F5]" />
             Back to Stadium
           </button>
         )}
       </div>
 
       {/* Legend */}
-      <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#B9C0B5]">
+      <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#929292]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-[#E66A3D]" />
+          <span className="h-3 w-3 rounded bg-[#F5F5F5]" />
           Lower Tier
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-[#D7B56D]" />
+          <span className="h-3 w-3 rounded bg-[#E5E5E5]" />
           Upper Tier
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -112,7 +112,7 @@ export function StadiumVenueMap({
           Sold Out
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded border border-[#E66A3D] bg-[#E66A3D]/30" />
+          <span className="h-3 w-3 rounded border border-[#F5F5F5] bg-[#F5F5F5]/30" />
           Selected
         </span>
       </div>
@@ -140,7 +140,7 @@ export function StadiumVenueMap({
                   cy="210"
                   r="82"
                   fill={isSports ? '#26422C' : '#2A1F1B'}
-                  stroke={isSports ? '#4C7A56' : '#E66A3D'}
+                  stroke={isSports ? '#4C7A56' : '#F5F5F5'}
                   strokeWidth="2.5"
                 />
                 {isSports ? (
@@ -158,7 +158,7 @@ export function StadiumVenueMap({
                     x="210"
                     y="214"
                     textAnchor="middle"
-                    fill="#F4EFE6"
+                    fill="#F5F5F5"
                     fontSize="12"
                     fontWeight="700"
                     letterSpacing="2"
@@ -189,7 +189,7 @@ export function StadiumVenueMap({
                   const isSoldOut = available === 0;
                   const fill = isSoldOut
                     ? '#2F343A'
-                    : TIER_COLORS[sec.tier] || '#E66A3D';
+                    : TIER_COLORS[sec.tier] || '#F5F5F5';
 
                   const midAngle = (stand.start + stand.end) / 2;
                   const labelPos = polarToCartesian(
@@ -209,7 +209,7 @@ export function StadiumVenueMap({
                         d={path}
                         fill={fill}
                         fillOpacity={isSoldOut ? 0.55 : 0.85}
-                        stroke="#171A1D"
+                        stroke="#080808"
                         strokeWidth="2"
                         className="transition-opacity hover:opacity-100"
                       />
@@ -217,7 +217,7 @@ export function StadiumVenueMap({
                         x={labelPos.x}
                         y={labelPos.y + 3}
                         textAnchor="middle"
-                        fill={isSoldOut ? '#8C938B' : '#171A1D'}
+                        fill={isSoldOut ? '#929292' : '#080808'}
                         fontSize="9"
                         fontWeight="700"
                       >
@@ -228,10 +228,10 @@ export function StadiumVenueMap({
                 })}
 
                 {/* Cardinal Labels */}
-                <text x="210" y="14" textAnchor="middle" fill="#B9C0B5" fontSize="10" fontWeight="700">NORTH</text>
-                <text x="210" y="412" textAnchor="middle" fill="#B9C0B5" fontSize="10" fontWeight="700">SOUTH</text>
-                <text x="404" y="214" textAnchor="middle" fill="#B9C0B5" fontSize="10" fontWeight="700">EAST</text>
-                <text x="16" y="214" textAnchor="middle" fill="#B9C0B5" fontSize="10" fontWeight="700">WEST</text>
+                <text x="210" y="14" textAnchor="middle" fill="#929292" fontSize="10" fontWeight="700">NORTH</text>
+                <text x="210" y="412" textAnchor="middle" fill="#929292" fontSize="10" fontWeight="700">SOUTH</text>
+                <text x="404" y="214" textAnchor="middle" fill="#929292" fontSize="10" fontWeight="700">EAST</text>
+                <text x="16" y="214" textAnchor="middle" fill="#929292" fontSize="10" fontWeight="700">WEST</text>
               </svg>
             </div>
 
@@ -253,19 +253,19 @@ export function StadiumVenueMap({
                     className={cn(
                       'w-full flex items-center justify-between rounded-xl border p-3 text-left transition-colors',
                       isSoldOut
-                        ? 'border-[#272B30] bg-[#16191D] opacity-55 cursor-not-allowed'
-                        : 'border-[#2E3339] bg-[#15181B] hover:border-[#E66A3D] cursor-pointer'
+                        ? 'border-[#292929] bg-[#111111] opacity-55 cursor-not-allowed'
+                        : 'border-[#292929] bg-[#111111] hover:border-[#F5F5F5] cursor-pointer'
                     )}
                   >
                     <div>
-                      <p className="text-xs font-bold text-[#F4EFE6]">
+                      <p className="text-xs font-bold text-[#F5F5F5]">
                         {sec.section_name}
                       </p>
-                      <p className="text-[11px] text-[#B9C0B5]">
+                      <p className="text-[11px] text-[#929292]">
                         {isSoldOut ? 'Sold Out' : `${available} seats available`}
                       </p>
                     </div>
-                    <span className="text-sm font-bold text-[#D7B56D]">
+                    <span className="text-sm font-bold text-[#E5E5E5]">
                       {formatEventPrice(sec.price)}
                     </span>
                   </button>
@@ -281,7 +281,7 @@ export function StadiumVenueMap({
             exit={{ opacity: 0 }}
             className="mt-6 space-y-4"
           >
-            <div className="mx-auto max-w-md rounded-t-2xl border border-[#E66A3D]/40 bg-[#241E1B] py-2 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#D7B56D]">
+            <div className="mx-auto max-w-md rounded-t-2xl border border-[#F5F5F5]/40 bg-[#241E1B] py-2 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#E5E5E5]">
               ↑ {isSports ? 'Playing Field / Pitch This Way' : 'Main Stage This Way'} ↑
             </div>
             <div className="overflow-x-auto pb-2">
@@ -302,15 +302,15 @@ export function StadiumVenueMap({
                     className={cn(
                       'flex h-11 items-center justify-center rounded-lg border text-[11px] font-semibold transition-all',
                       isHeldByMe &&
-                        'border-[#D7B56D] bg-[#D7B56D]/20 text-[#D7B56D] cursor-not-allowed',
+                        'border-[#E5E5E5] bg-[#E5E5E5]/20 text-[#E5E5E5] cursor-not-allowed',
                       !isAvailable &&
                         !isHeldByMe &&
-                        'border-[#25292E] bg-[#14171A] text-[#555C63] cursor-not-allowed opacity-50',
+                        'border-[#25292E] bg-[#0D0D0D] text-[#555C63] cursor-not-allowed opacity-50',
                       isAvailable &&
                         !isSelected &&
-                        'border-[#3A4048] bg-[#252A30] text-[#F4EFE6] hover:border-[#E66A3D] cursor-pointer',
+                        'border-[#333333] bg-[#181818] text-[#F5F5F5] hover:border-[#F5F5F5] cursor-pointer',
                       isSelected &&
-                        'border-[#E66A3D] bg-[#E66A3D] text-[#171A1D] shadow-md cursor-pointer'
+                        'border-[#F5F5F5] bg-[#F5F5F5] text-[#080808] shadow-md cursor-pointer'
                     )}
                   >
                     {seat.seat_code}

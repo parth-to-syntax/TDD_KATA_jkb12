@@ -24,28 +24,28 @@ export function AuditoriumVenueMap({
   }, [seats]);
 
   return (
-    <div className="rounded-2xl border border-[#2A2F35] bg-[#1E2226] p-5 sm:p-6">
-      <div className="border-b border-[#272B30] pb-4">
-        <h2 className="text-lg font-bold text-[#F4EFE6]">
+    <div className="rounded-2xl border border-[#292929] bg-[#111111] p-5 sm:p-6">
+      <div className="border-b border-[#292929] pb-4">
+        <h2 className="text-lg font-bold text-[#F5F5F5]">
           {isConference ? 'Conference Auditorium' : 'Theatre Auditorium'}
         </h2>
-        <p className="text-xs text-[#B9C0B5]">
+        <p className="text-xs text-[#929292]">
           Select seats directly from the auditorium rows below.
         </p>
       </div>
 
       {/* Legend */}
-      <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#B9C0B5]">
+      <div className="mt-4 flex flex-wrap gap-4 text-xs text-[#929292]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded border border-[#3E454D] bg-[#252A30]" />
+          <span className="h-3 w-3 rounded border border-[#3E454D] bg-[#181818]" />
           Available
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-[#E66A3D]" />
+          <span className="h-3 w-3 rounded bg-[#F5F5F5]" />
           Selected
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-[#D7B56D]" />
+          <span className="h-3 w-3 rounded bg-[#E5E5E5]" />
           Held by You
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -53,13 +53,13 @@ export function AuditoriumVenueMap({
           Held by Other
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded bg-[#14171A] border border-[#272B30] opacity-50" />
+          <span className="h-3 w-3 rounded bg-[#0D0D0D] border border-[#292929] opacity-50" />
           Booked
         </span>
       </div>
 
       {/* Stage / Podium */}
-      <div className="mt-6 mb-6 mx-auto max-w-xl rounded-t-3xl border border-[#E66A3D]/40 bg-[#241E1B] py-3 text-center text-xs font-bold uppercase tracking-[0.25em] text-[#D7B56D]">
+      <div className="mt-6 mb-6 mx-auto max-w-xl rounded-t-3xl border border-[#F5F5F5]/40 bg-[#241E1B] py-3 text-center text-xs font-bold uppercase tracking-[0.25em] text-[#E5E5E5]">
         {isConference ? 'Keynote Stage & Screen' : 'Theatre Stage'}
       </div>
 
@@ -73,13 +73,13 @@ export function AuditoriumVenueMap({
           return (
             <div
               key={section.section_id}
-              className="rounded-xl border border-[#272B30] bg-[#16191D] p-4"
+              className="rounded-xl border border-[#292929] bg-[#111111] p-4"
             >
               <div className="mb-3 flex items-center justify-between text-xs">
-                <span className="font-bold uppercase tracking-wider text-[#F4EFE6]">
+                <span className="font-bold uppercase tracking-wider text-[#F5F5F5]">
                   {section.section_name}
                 </span>
-                <span className="font-semibold text-[#D7B56D]">
+                <span className="font-semibold text-[#E5E5E5]">
                   {formatEventPrice(section.price)}
                 </span>
               </div>
@@ -95,7 +95,7 @@ export function AuditoriumVenueMap({
                       key={rowLabel}
                       className="flex items-center gap-2 min-w-[460px]"
                     >
-                      <span className="w-6 text-center text-[11px] font-bold text-[#D7B56D]">
+                      <span className="w-6 text-center text-[11px] font-bold text-[#E5E5E5]">
                         {rowLabel}
                       </span>
 
@@ -119,15 +119,15 @@ export function AuditoriumVenueMap({
                               className={cn(
                                 'h-8 w-8 rounded-md border text-[10px] font-semibold transition-all',
                                 isHeldByMe &&
-                                  'border-[#D7B56D] bg-[#D7B56D]/20 text-[#D7B56D] cursor-not-allowed',
+                                  'border-[#E5E5E5] bg-[#E5E5E5]/20 text-[#E5E5E5] cursor-not-allowed',
                                 !isAvailable &&
                                   !isHeldByMe &&
-                                  'border-[#25292E] bg-[#14171A] text-[#555C63] cursor-not-allowed opacity-50',
+                                  'border-[#25292E] bg-[#0D0D0D] text-[#555C63] cursor-not-allowed opacity-50',
                                 isAvailable &&
                                   !isSelected &&
-                                  'border-[#3A4048] bg-[#252A30] text-[#F4EFE6] hover:border-[#E66A3D] cursor-pointer',
+                                  'border-[#333333] bg-[#181818] text-[#F5F5F5] hover:border-[#F5F5F5] cursor-pointer',
                                 isSelected &&
-                                  'border-[#E66A3D] bg-[#E66A3D] text-[#171A1D] cursor-pointer'
+                                  'border-[#F5F5F5] bg-[#F5F5F5] text-[#080808] cursor-pointer'
                               )}
                             >
                               {seat.seat_number}
@@ -159,15 +159,15 @@ export function AuditoriumVenueMap({
                               className={cn(
                                 'h-8 w-8 rounded-md border text-[10px] font-semibold transition-all',
                                 isHeldByMe &&
-                                  'border-[#D7B56D] bg-[#D7B56D]/20 text-[#D7B56D] cursor-not-allowed',
+                                  'border-[#E5E5E5] bg-[#E5E5E5]/20 text-[#E5E5E5] cursor-not-allowed',
                                 !isAvailable &&
                                   !isHeldByMe &&
-                                  'border-[#25292E] bg-[#14171A] text-[#555C63] cursor-not-allowed opacity-50',
+                                  'border-[#25292E] bg-[#0D0D0D] text-[#555C63] cursor-not-allowed opacity-50',
                                 isAvailable &&
                                   !isSelected &&
-                                  'border-[#3A4048] bg-[#252A30] text-[#F4EFE6] hover:border-[#E66A3D] cursor-pointer',
+                                  'border-[#333333] bg-[#181818] text-[#F5F5F5] hover:border-[#F5F5F5] cursor-pointer',
                                 isSelected &&
-                                  'border-[#E66A3D] bg-[#E66A3D] text-[#171A1D] cursor-pointer'
+                                  'border-[#F5F5F5] bg-[#F5F5F5] text-[#080808] cursor-pointer'
                               )}
                             >
                               {seat.seat_number}

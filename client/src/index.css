@@ -2,11 +2,11 @@
 
 @layer base {
   :root {
-    --bg-charcoal: #171a1d;
-    --bg-ivory: #f4efe6;
-    --accent-orange: #e66a3d;
-    --accent-sage: #b9c0b5;
-    --highlight-gold: #d7b56d;
+    --bg-charcoal: #080808;
+    --bg-ivory: #F5F5F5;
+    --accent-orange: #F5F5F5;
+    --accent-sage: #929292;
+    --highlight-gold: #E5E5E5;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-display: 'Syne', 'Inter', system-ui, sans-serif;
     --font-serif: 'Instrument Serif', Georgia, serif;
@@ -26,4 +26,17 @@
 
 .font-editorial {
   font-family: var(--font-serif);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
 }

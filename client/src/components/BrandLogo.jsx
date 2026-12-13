@@ -20,14 +20,14 @@ export function BrandLogo({ className, showWordmark = true }) {
           stroke="#2E3338"
           strokeWidth="1.2"
         />
-        <circle cx="16" cy="16" r="9" stroke="#E66A3D" strokeWidth="2.2" />
+        <circle cx="16" cy="16" r="9" stroke="#F5F5F5" strokeWidth="2.2" />
         <path
           d="M16 10L17.9 14.1L22 16L17.9 17.9L16 22L14.1 17.9L10 16L14.1 14.1L16 10Z"
-          fill="#D7B56D"
+          fill="#E5E5E5"
         />
       </svg>
       {showWordmark && (
-        <span className="font-bold tracking-widest text-lg text-[#F4EFE6]">
+        <span className="font-bold tracking-widest text-lg text-[#F5F5F5]">
           KATA
         </span>
       )}

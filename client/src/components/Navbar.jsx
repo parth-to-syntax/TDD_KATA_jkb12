@@ -74,7 +74,7 @@ export function Navbar() {
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#272B30] bg-[#171A1D]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#292929] bg-[#080808]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
           <Link to="/" aria-label="KATA home">
@@ -96,8 +96,8 @@ export function Navbar() {
                   className={cn(
                     'relative inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
                     isActive
-                      ? 'text-[#F4EFE6]'
-                      : 'text-[#B9C0B5] hover:text-[#F4EFE6]'
+                      ? 'text-[#F5F5F5]'
+                      : 'text-[#929292] hover:text-[#F5F5F5]'
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -106,7 +106,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="navbar-active-indicator"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-x-2 -bottom-[13px] h-0.5 rounded-full bg-[#E66A3D]"
+                      className="absolute inset-x-2 -bottom-[13px] h-0.5 rounded-full bg-[#F5F5F5]"
                     />
                   )}
                 </NavLink>
@@ -122,9 +122,9 @@ export function Navbar() {
               onClick={() => setDropdownOpen((open) => !open)}
               aria-expanded={dropdownOpen}
               aria-haspopup="menu"
-              className="flex items-center gap-2.5 rounded-xl border border-[#2D3238] bg-[#1E2226] px-3 py-1.5 text-sm text-[#F4EFE6] transition-colors hover:border-[#3D434A] hover:bg-[#24292E] cursor-pointer"
+              className="flex items-center gap-2.5 rounded-xl border border-[#292929] bg-[#111111] px-3 py-1.5 text-sm text-[#F5F5F5] transition-colors hover:border-[#3D434A] hover:bg-[#24292E] cursor-pointer"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E66A3D]/20 text-xs font-bold text-[#E66A3D]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F5F5F5]/20 text-xs font-bold text-[#F5F5F5]">
                 {initials}
               </span>
               <span className="max-w-[140px] truncate font-medium">
@@ -132,7 +132,7 @@ export function Navbar() {
               </span>
               <ChevronDown
                 className={cn(
-                  'h-4 w-4 text-[#B9C0B5] transition-transform duration-150',
+                  'h-4 w-4 text-[#929292] transition-transform duration-150',
                   dropdownOpen && 'rotate-180'
                 )}
               />
@@ -146,18 +146,18 @@ export function Navbar() {
                   exit={{ opacity: 0, y: 4, scale: 0.97 }}
                   transition={{ duration: 0.14 }}
                   role="menu"
-                  className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#2D3238] bg-[#1E2226] p-2 shadow-2xl shadow-black/60"
+                  className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#292929] bg-[#111111] p-2 shadow-2xl shadow-black/60"
                 >
-                  <div className="border-b border-[#2A2F35] px-3 py-2.5">
+                  <div className="border-b border-[#292929] px-3 py-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-sm font-semibold text-[#F4EFE6]">
+                      <p className="truncate text-sm font-semibold text-[#F5F5F5]">
                         {user?.name}
                       </p>
-                      <span className="rounded-full bg-[#D7B56D]/15 px-2 py-0.5 text-[11px] font-semibold text-[#D7B56D]">
+                      <span className="rounded-full bg-[#E5E5E5]/15 px-2 py-0.5 text-[11px] font-semibold text-[#E5E5E5]">
                         {user?.role}
                       </span>
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-[#B9C0B5]">
+                    <p className="mt-0.5 truncate text-xs text-[#929292]">
                       {user?.email}
                     </p>
                   </div>
@@ -167,7 +167,7 @@ export function Navbar() {
                       to="/bookings"
                       onClick={() => setDropdownOpen(false)}
                       role="menuitem"
-                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#B9C0B5] transition-colors hover:bg-[#262B30] hover:text-[#F4EFE6]"
+                      className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#929292] transition-colors hover:bg-[#181818] hover:text-[#F5F5F5]"
                     >
                       <Ticket className="h-4 w-4" />
                       My Bookings
@@ -176,7 +176,7 @@ export function Navbar() {
                       type="button"
                       onClick={handleLogout}
                       role="menuitem"
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#E66A3D] transition-colors hover:bg-[#E66A3D]/10 cursor-pointer"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-[#F5F5F5] transition-colors hover:bg-[#F5F5F5]/10 cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" />
                       Sign out
@@ -192,7 +192,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex md:hidden items-center justify-center rounded-xl border border-[#2D3238] bg-[#1E2226] p-2 text-[#F4EFE6] hover:bg-[#262B30] cursor-pointer"
+            className="inline-flex md:hidden items-center justify-center rounded-xl border border-[#292929] bg-[#111111] p-2 text-[#F5F5F5] hover:bg-[#181818] cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -205,18 +205,18 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-t border-[#272B30] bg-[#1A1D21] md:hidden overflow-hidden"
+            className="border-t border-[#292929] bg-[#1A1D21] md:hidden overflow-hidden"
           >
             <div className="space-y-2 px-4 py-4">
               <div className="flex items-center gap-3 rounded-xl bg-[#22262B] px-3 py-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E66A3D]/20 text-sm font-semibold text-[#E66A3D]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F5F5F5]/20 text-sm font-semibold text-[#F5F5F5]">
                   <User className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#F4EFE6]">
+                  <p className="truncate text-sm font-semibold text-[#F5F5F5]">
                     {user?.name}
                   </p>
-                  <p className="truncate text-xs text-[#B9C0B5]">{user?.email}</p>
+                  <p className="truncate text-xs text-[#929292]">{user?.email}</p>
                 </div>
               </div>
 
@@ -232,8 +232,8 @@ export function Navbar() {
                       cn(
                         'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                         isActive
-                          ? 'bg-[#E66A3D]/15 text-[#E66A3D]'
-                          : 'text-[#B9C0B5] hover:bg-[#23272C] hover:text-[#F4EFE6]'
+                          ? 'bg-[#F5F5F5]/15 text-[#F5F5F5]'
+                          : 'text-[#929292] hover:bg-[#181818] hover:text-[#F5F5F5]'
                       )
                     }
                   >
@@ -246,7 +246,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#E66A3D] hover:bg-[#E66A3D]/10 cursor-pointer"
+                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#F5F5F5] hover:bg-[#F5F5F5]/10 cursor-pointer"
               >
                 <LogOut className="h-4 w-4" />
                 Sign out

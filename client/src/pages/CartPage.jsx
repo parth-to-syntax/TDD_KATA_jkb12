@@ -105,43 +105,43 @@ export function CartPage() {
   const remainingMs = Math.max(0, earliestExpiry - now);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#171A1D] text-[#F4EFE6]">
+    <div className="min-h-screen flex flex-col bg-[#080808] text-[#F5F5F5]">
       <Navbar />
 
       <main className="flex-1 mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#272B30] pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#292929] pb-6">
           <div>
-            <h1 className="text-3xl font-bold text-[#F4EFE6]">Your Cart</h1>
-            <p className="mt-1 text-sm text-[#B9C0B5]">
+            <h1 className="text-3xl font-bold text-[#F5F5F5]">Your Cart</h1>
+            <p className="mt-1 text-sm text-[#929292]">
               Held seats are reserved for 10 minutes before returning to availability.
             </p>
           </div>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#343A40] bg-[#1E2226] px-4 py-2.5 text-sm font-semibold text-[#F4EFE6] hover:bg-[#262B30]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#292929] bg-[#111111] px-4 py-2.5 text-sm font-semibold text-[#F5F5F5] hover:bg-[#181818]"
           >
-            <ArrowLeft className="h-4 w-4 text-[#E66A3D]" />
+            <ArrowLeft className="h-4 w-4 text-[#F5F5F5]" />
             Continue Browsing
           </Link>
         </div>
 
         {loading && (
           <div className="py-16 flex flex-col items-center justify-center gap-3">
-            <Loader2 className="h-8 w-8 animate-spin text-[#E66A3D]" />
-            <p className="text-sm text-[#B9C0B5]">Loading your held seats...</p>
+            <Loader2 className="h-8 w-8 animate-spin text-[#F5F5F5]" />
+            <p className="text-sm text-[#929292]">Loading your held seats...</p>
           </div>
         )}
 
         {!loading && holds.length === 0 && (
           <Card className="mt-8 p-10 text-center">
-            <ShoppingCart className="mx-auto h-10 w-10 text-[#D7B56D]" />
+            <ShoppingCart className="mx-auto h-10 w-10 text-[#E5E5E5]" />
             <h2 className="mt-4 text-xl font-bold">Your cart is empty</h2>
-            <p className="mt-2 text-sm text-[#B9C0B5]">
+            <p className="mt-2 text-sm text-[#929292]">
               Select seats on any upcoming event to hold them for checkout.
             </p>
             <Link
               to="/"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#E66A3D] px-5 py-2.5 text-sm font-semibold text-[#171A1D] hover:bg-[#ed7b52]"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F5F5F5] px-5 py-2.5 text-sm font-semibold text-[#080808] hover:bg-[#E5E5E5]"
             >
               Discover Events
             </Link>
@@ -151,12 +151,12 @@ export function CartPage() {
         {!loading && holds.length > 0 && (
           <div className="mt-8 space-y-6">
             {/* Hold Countdown Banner */}
-            <div className="flex items-center justify-between rounded-2xl border border-[#D7B56D]/35 bg-[#D7B56D]/10 px-5 py-3.5 text-sm">
-              <span className="inline-flex items-center gap-2 font-medium text-[#F4EFE6]">
-                <Clock className="h-4 w-4 text-[#D7B56D]" />
+            <div className="flex items-center justify-between rounded-2xl border border-[#E5E5E5]/35 bg-[#E5E5E5]/10 px-5 py-3.5 text-sm">
+              <span className="inline-flex items-center gap-2 font-medium text-[#F5F5F5]">
+                <Clock className="h-4 w-4 text-[#E5E5E5]" />
                 Seats held — complete checkout before timer expires
               </span>
-              <span className="font-mono text-base font-bold text-[#D7B56D]">
+              <span className="font-mono text-base font-bold text-[#E5E5E5]">
                 {formatCountdown(remainingMs)}
               </span>
             </div>
@@ -168,20 +168,20 @@ export function CartPage() {
                   className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D7B56D]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#E5E5E5]">
                       {hold.event_name}
                     </p>
-                    <p className="mt-1 text-sm font-bold text-[#F4EFE6]">
+                    <p className="mt-1 text-sm font-bold text-[#F5F5F5]">
                       {hold.section_name} · Row {hold.row_label} · Seat {hold.seat_code}
                     </p>
-                    <p className="mt-1 text-xs text-[#B9C0B5]">
+                    <p className="mt-1 text-xs text-[#929292]">
                       {formatEventDate(hold.event_datetime)} · {hold.event_venue}
                       {hold.event_city ? `, ${hold.event_city}` : ''}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-4">
-                    <span className="text-base font-bold text-[#F4EFE6]">
+                    <span className="text-base font-bold text-[#F5F5F5]">
                       {formatEventPrice(hold.seat_price)}
                     </span>
                     <button
@@ -189,7 +189,7 @@ export function CartPage() {
                       disabled={releasingId === hold.hold_id}
                       onClick={() => handleRemove(hold)}
                       aria-label={`Remove seat ${hold.seat_code}`}
-                      className="rounded-lg p-2 text-[#E66A3D] hover:bg-[#E66A3D]/10 cursor-pointer"
+                      className="rounded-lg p-2 text-[#F5F5F5] hover:bg-[#F5F5F5]/10 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -200,10 +200,10 @@ export function CartPage() {
 
             <Card className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs uppercase tracking-wider text-[#B9C0B5]">
+                <p className="text-xs uppercase tracking-wider text-[#929292]">
                   Ticket Subtotal ({holds.length} {holds.length === 1 ? 'seat' : 'seats'})
                 </p>
-                <p className="mt-1 text-2xl font-bold text-[#D7B56D]">
+                <p className="mt-1 text-2xl font-bold text-[#E5E5E5]">
                   {formatPaise(subtotalPaise)}
                 </p>
               </div>

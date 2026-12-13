@@ -38,23 +38,23 @@ export function ToastProvider({ children }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.96 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-[#2D3238] bg-[#1E2226] p-4 shadow-2xl shadow-black/50 text-[#F4EFE6]"
+              className="pointer-events-auto flex items-start gap-3 rounded-xl border border-[#292929] bg-[#111111] p-4 shadow-2xl shadow-black/50 text-[#F5F5F5]"
             >
               {toast.variant === 'success' && (
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#B9C0B5]" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#929292]" />
               )}
               {toast.variant === 'error' && (
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#E66A3D]" />
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#F5F5F5]" />
               )}
               {toast.variant === 'info' && (
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#D7B56D]" />
+                <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#E5E5E5]" />
               )}
               <div className="flex-1 min-w-0">
                 {toast.title && (
-                  <p className="text-sm font-semibold text-[#F4EFE6]">{toast.title}</p>
+                  <p className="text-sm font-semibold text-[#F5F5F5]">{toast.title}</p>
                 )}
                 {toast.description && (
-                  <p className="mt-0.5 text-xs text-[#B9C0B5] leading-relaxed">
+                  <p className="mt-0.5 text-xs text-[#929292] leading-relaxed">
                     {toast.description}
                   </p>
                 )}
@@ -63,7 +63,7 @@ export function ToastProvider({ children }) {
                 type="button"
                 onClick={() => dismissToast(toast.id)}
                 aria-label="Dismiss notification"
-                className="rounded-lg p-1 text-[#B9C0B5] hover:bg-[#2A2F35] hover:text-[#F4EFE6] cursor-pointer"
+                className="rounded-lg p-1 text-[#929292] hover:bg-[#292929] hover:text-[#F5F5F5] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
