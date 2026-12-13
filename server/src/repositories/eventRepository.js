@@ -89,12 +89,12 @@ export function createEventRepository({ pool }) {
       return result.rows[0] || null;
     },
 
-    async findByIdWithSectionsAndSeats(eventId) {
+    async findByIdWithSectionsAndSeats(eventId, currentUserId = null) {
       const event = await this.findById(eventId);
       if (!event) return null;
 
       const sectionsRes = await pool.query(
-        `SELECT section_id, event_id, section_code, section_name, section_type,
+        `SELECT section_id, event_id, section_code, section_name, section_type, tier,
                 display_order, capacity, price, layout_config
          FROM venue_sections
          WHERE event_id = $1
@@ -103,12 +103,32 @@ export function createEventRepository({ pool }) {
       );
 
       const seatsRes = await pool.query(
-        `SELECT seat_id, event_id, section_id, row_label, seat_number,
-                seat_code, price, status
-         FROM event_seats
-         WHERE event_id = $1
-         ORDER BY section_id ASC, row_label ASC, seat_number ASC`,
-        [eventId]
+        `SELECT
+           es.seat_id,
+           es.event_id,
+           es.section_id,
+           es.row_label,
+           es.seat_number,
+           es.seat_code,
+           es.price,
+           es.status,
+           sh.user_id AS held_by_user_id,
+           sh.expires_at AS hold_expires_at,
+           CASE
+             WHEN es.status IN ('BOOKED', 'UNAVAILABLE') THEN es.status
+             WHEN sh.hold_id IS NOT NULL AND sh.expires_at > NOW() THEN
+               CASE
+                 WHEN $2::bigint IS NOT NULL AND sh.user_id = $2::bigint THEN 'HELD_BY_ME'
+                 ELSE 'HELD_BY_OTHER'
+               END
+             ELSE 'AVAILABLE'
+           END AS effective_status
+         FROM event_seats es
+         LEFT JOIN seat_holds sh
+           ON sh.event_seat_id = es.seat_id AND sh.expires_at > NOW()
+         WHERE es.event_id = $1
+         ORDER BY es.section_id ASC, es.row_label ASC, es.seat_number ASC`,
+        [eventId, currentUserId]
       );
 
       return {
@@ -164,14 +184,15 @@ export function createEventRepository({ pool }) {
         for (const sec of sections) {
           const secRes = await client.query(
             `INSERT INTO venue_sections
-              (event_id, section_code, section_name, section_type, display_order, capacity, price, layout_config)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+              (event_id, section_code, section_name, section_type, tier, display_order, capacity, price, layout_config)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
              RETURNING section_id`,
             [
               createdEvent.event_id,
               sec.section_code,
               sec.section_name,
               sec.section_type,
+              sec.tier || 'MAIN',
               sec.display_order,
               sec.capacity,
               sec.price,

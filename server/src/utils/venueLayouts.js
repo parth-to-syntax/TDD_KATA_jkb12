@@ -1,6 +1,8 @@
 /**
  * Category-specific venue layouts & alphanumeric seat generator.
- * Ensures venue_type is strictly derived from category.
+ * - Concert & Sports: STADIUM with North, South, East, West stands (LOWER & UPPER tiers)
+ * - Theatre: AUDITORIUM with Stalls, Dress Circle, Balcony
+ * - Conference: AUDITORIUM with Main Hall, Front Rows, Rear Rows
  */
 
 export function resolveVenueType(category) {
@@ -13,30 +15,34 @@ export function resolveVenueType(category) {
 
 const SECTION_TEMPLATES = {
   concert: [
-    { code: 'VIP', name: 'VIP Lounge', type: 'VIP', ratio: 0.12, multiplier: 1.8, prefix: 'VIP' },
-    { code: 'FRONT_FLOOR', name: 'Front Floor', type: 'FLOOR', ratio: 0.22, multiplier: 1.4, prefix: 'FLR' },
-    { code: 'GOLD', name: 'Gold Tier', type: 'TIER', ratio: 0.24, multiplier: 1.2, prefix: 'GLD' },
-    { code: 'SILVER', name: 'Silver Tier', type: 'TIER', ratio: 0.24, multiplier: 1.0, prefix: 'SLV' },
-    { code: 'BALCONY', name: 'Upper Deck', type: 'BALCONY', ratio: 0.18, multiplier: 0.85, prefix: 'UPP' },
+    { code: 'NORTH_LOWER', name: 'North Stand — Lower Tier', type: 'NORTH', tier: 'LOWER', ratio: 0.14, multiplier: 1.6, prefix: 'NL', seatsPerRow: 10 },
+    { code: 'NORTH_UPPER', name: 'North Stand — Upper Tier', type: 'NORTH', tier: 'UPPER', ratio: 0.12, multiplier: 1.2, prefix: 'NU', seatsPerRow: 10 },
+    { code: 'SOUTH_LOWER', name: 'South Stand — Lower Tier', type: 'SOUTH', tier: 'LOWER', ratio: 0.14, multiplier: 1.5, prefix: 'SL', seatsPerRow: 10 },
+    { code: 'SOUTH_UPPER', name: 'South Stand — Upper Tier', type: 'SOUTH', tier: 'UPPER', ratio: 0.12, multiplier: 1.1, prefix: 'SU', seatsPerRow: 10 },
+    { code: 'EAST_LOWER', name: 'East Stand — Lower Tier', type: 'EAST', tier: 'LOWER', ratio: 0.12, multiplier: 1.35, prefix: 'EL', seatsPerRow: 10 },
+    { code: 'EAST_UPPER', name: 'East Stand — Upper Tier', type: 'EAST', tier: 'UPPER', ratio: 0.12, multiplier: 1.0, prefix: 'EU', seatsPerRow: 10 },
+    { code: 'WEST_LOWER', name: 'West Stand — Lower Tier', type: 'WEST', tier: 'LOWER', ratio: 0.12, multiplier: 1.35, prefix: 'WL', seatsPerRow: 10 },
+    { code: 'WEST_UPPER', name: 'West Stand — Upper Tier', type: 'WEST', tier: 'UPPER', ratio: 0.12, multiplier: 1.0, prefix: 'WU', seatsPerRow: 10 },
   ],
   sports: [
-    { code: 'VIP', name: 'VIP Pavilion', type: 'VIP', ratio: 0.12, multiplier: 1.8, prefix: 'VIP' },
-    { code: 'NORTH_STAND', name: 'North Stand', type: 'STAND', ratio: 0.22, multiplier: 1.25, prefix: 'NTH' },
-    { code: 'SOUTH_STAND', name: 'South Stand', type: 'STAND', ratio: 0.22, multiplier: 1.25, prefix: 'STH' },
-    { code: 'EAST_STAND', name: 'East Stand', type: 'STAND', ratio: 0.22, multiplier: 1.0, prefix: 'EST' },
-    { code: 'WEST_STAND', name: 'West Stand', type: 'STAND', ratio: 0.22, multiplier: 1.0, prefix: 'WST' },
+    { code: 'NORTH_LOWER', name: 'North Stand — Lower Tier', type: 'NORTH', tier: 'LOWER', ratio: 0.14, multiplier: 1.5, prefix: 'NL', seatsPerRow: 10 },
+    { code: 'NORTH_UPPER', name: 'North Stand — Upper Tier', type: 'NORTH', tier: 'UPPER', ratio: 0.12, multiplier: 1.15, prefix: 'NU', seatsPerRow: 10 },
+    { code: 'SOUTH_LOWER', name: 'South Stand — Lower Tier', type: 'SOUTH', tier: 'LOWER', ratio: 0.14, multiplier: 1.5, prefix: 'SL', seatsPerRow: 10 },
+    { code: 'SOUTH_UPPER', name: 'South Stand — Upper Tier', type: 'SOUTH', tier: 'UPPER', ratio: 0.12, multiplier: 1.15, prefix: 'SU', seatsPerRow: 10 },
+    { code: 'EAST_LOWER', name: 'East Stand — Lower Tier', type: 'EAST', tier: 'LOWER', ratio: 0.12, multiplier: 1.3, prefix: 'EL', seatsPerRow: 10 },
+    { code: 'EAST_UPPER', name: 'East Stand — Upper Tier', type: 'EAST', tier: 'UPPER', ratio: 0.12, multiplier: 1.0, prefix: 'EU', seatsPerRow: 10 },
+    { code: 'WEST_LOWER', name: 'West Stand — Lower Tier', type: 'WEST', tier: 'LOWER', ratio: 0.12, multiplier: 1.3, prefix: 'WL', seatsPerRow: 10 },
+    { code: 'WEST_UPPER', name: 'West Stand — Upper Tier', type: 'WEST', tier: 'UPPER', ratio: 0.12, multiplier: 1.0, prefix: 'WU', seatsPerRow: 10 },
   ],
   theatre: [
-    { code: 'BOX', name: 'Royal Box', type: 'BOX', ratio: 0.1, multiplier: 1.75, prefix: 'BOX' },
-    { code: 'DRESS_CIRCLE', name: 'Dress Circle', type: 'CIRCLE', ratio: 0.25, multiplier: 1.4, prefix: 'DC' },
-    { code: 'STALLS', name: 'Stalls', type: 'STALLS', ratio: 0.4, multiplier: 1.15, prefix: 'ST' },
-    { code: 'BALCONY', name: 'Balcony', type: 'BALCONY', ratio: 0.25, multiplier: 0.9, prefix: 'BAL' },
+    { code: 'STALLS', name: 'Stalls', type: 'STALLS', tier: 'MAIN', ratio: 0.45, multiplier: 1.3, prefix: 'ST', seatsPerRow: 12 },
+    { code: 'DRESS_CIRCLE', name: 'Dress Circle', type: 'DRESS_CIRCLE', tier: 'MAIN', ratio: 0.3, multiplier: 1.5, prefix: 'DC', seatsPerRow: 12 },
+    { code: 'BALCONY', name: 'Balcony', type: 'BALCONY', tier: 'MAIN', ratio: 0.25, multiplier: 1.0, prefix: 'BAL', seatsPerRow: 12 },
   ],
   conference: [
-    { code: 'VIP', name: 'VIP Executive', type: 'VIP', ratio: 0.15, multiplier: 1.6, prefix: 'VIP' },
-    { code: 'FRONT_ROWS', name: 'Front Rows', type: 'FRONT', ratio: 0.25, multiplier: 1.25, prefix: 'FR' },
-    { code: 'MAIN_HALL', name: 'Main Seating Area', type: 'MAIN', ratio: 0.4, multiplier: 1.0, prefix: 'MN' },
-    { code: 'REAR_ROWS', name: 'Rear Rows', type: 'REAR', ratio: 0.2, multiplier: 0.85, prefix: 'RR' },
+    { code: 'FRONT_ROWS', name: 'Front Executive Rows', type: 'FRONT', tier: 'MAIN', ratio: 0.25, multiplier: 1.4, prefix: 'FR', seatsPerRow: 12 },
+    { code: 'MAIN_HALL', name: 'Main Auditorium', type: 'MAIN', tier: 'MAIN', ratio: 0.5, multiplier: 1.0, prefix: 'MN', seatsPerRow: 12 },
+    { code: 'REAR_ROWS', name: 'Rear Auditorium', type: 'REAR', tier: 'MAIN', ratio: 0.25, multiplier: 0.85, prefix: 'RR', seatsPerRow: 12 },
   ],
 };
 
@@ -48,10 +54,6 @@ function getTemplateKey(category) {
   return 'conference';
 }
 
-/**
- * Distributes totalSeats across category-specific sections and generates
- * unique alphanumeric seat_code values (e.g. VIP-A01, NTH-B04).
- */
 export function buildSectionsAndSeats({ category, totalSeats, basePrice }) {
   const template = SECTION_TEMPLATES[getTemplateKey(category)];
   const sections = [];
@@ -62,12 +64,12 @@ export function buildSectionsAndSeats({ category, totalSeats, basePrice }) {
     const count = isLast
       ? remaining
       : Math.max(1, Math.round(totalSeats * tpl.ratio));
-    const clampedCount = Math.min(count, remaining);
+    const clampedCount = Math.max(0, Math.min(count, remaining));
     remaining -= clampedCount;
 
     const sectionPrice = Math.round(Number(basePrice) * tpl.multiplier);
     const seats = [];
-    const seatsPerRow = 10;
+    const seatsPerRow = tpl.seatsPerRow || 10;
 
     for (let i = 0; i < clampedCount; i++) {
       const rowIndex = Math.floor(i / seatsPerRow);
@@ -90,6 +92,7 @@ export function buildSectionsAndSeats({ category, totalSeats, basePrice }) {
       section_code: tpl.code,
       section_name: tpl.name,
       section_type: tpl.type,
+      tier: tpl.tier,
       display_order: idx + 1,
       capacity: clampedCount,
       price: sectionPrice,

@@ -2,6 +2,7 @@ import { Router } from 'express';
 
 export function createEventRoutes({
   eventController,
+  seatHoldController,
   authMiddleware,
   authorizeRoles,
 }) {
@@ -18,6 +19,14 @@ export function createEventRoutes({
     (req, res, next) => eventController.listAdmin(req, res, next)
   );
   router.get('/:id', (req, res, next) => eventController.getById(req, res, next));
+  router.get('/:id/seats', (req, res, next) =>
+    eventController.getById(req, res, next)
+  );
+  if (seatHoldController) {
+    router.post('/:id/holds', authMiddleware, (req, res, next) =>
+      seatHoldController.createHold(req, res, next)
+    );
+  }
 
   router.post(
     '/',

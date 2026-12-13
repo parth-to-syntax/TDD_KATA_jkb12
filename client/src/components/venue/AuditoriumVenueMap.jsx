@@ -11,12 +11,14 @@ export function AuditoriumVenueMap({
 }) {
   const isConference = (category || '').toLowerCase().includes('conference');
 
-  const seatsBySection = useMemo(() => {
+  const seatsBySectionAndRow = useMemo(() => {
     const map = new Map();
     for (const seat of seats) {
-      const key = String(seat.section_id);
-      if (!map.has(key)) map.set(key, []);
-      map.get(key).push(seat);
+      const secKey = String(seat.section_id);
+      if (!map.has(secKey)) map.set(secKey, new Map());
+      const rowMap = map.get(secKey);
+      if (!rowMap.has(seat.row_label)) rowMap.set(seat.row_label, []);
+      rowMap.get(seat.row_label).push(seat);
     }
     return map;
   }, [seats]);
@@ -25,10 +27,10 @@ export function AuditoriumVenueMap({
     <div className="rounded-2xl border border-[#2A2F35] bg-[#1E2226] p-5 sm:p-6">
       <div className="border-b border-[#272B30] pb-4">
         <h2 className="text-lg font-bold text-[#F4EFE6]">
-          {isConference ? 'Conference Hall Seating' : 'Auditorium Seating Map'}
+          {isConference ? 'Conference Auditorium' : 'Theatre Auditorium'}
         </h2>
         <p className="text-xs text-[#B9C0B5]">
-          Select your preferred seats directly from the complete hall layout.
+          Select seats directly from the auditorium rows below.
         </p>
       </div>
 
@@ -43,6 +45,14 @@ export function AuditoriumVenueMap({
           Selected
         </span>
         <span className="inline-flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded bg-[#D7B56D]" />
+          Held by You
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded bg-[#4A5058]" />
+          Held by Other
+        </span>
+        <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded bg-[#14171A] border border-[#272B30] opacity-50" />
           Booked
         </span>
@@ -53,10 +63,13 @@ export function AuditoriumVenueMap({
         {isConference ? 'Keynote Stage & Screen' : 'Theatre Stage'}
       </div>
 
-      {/* Complete Single Auditorium Map (No Section Zoom) */}
+      {/* Dense Rectangular Auditorium */}
       <div className="space-y-6">
         {sections.map((section) => {
-          const secSeats = seatsBySection.get(String(section.section_id)) || [];
+          const rowMap =
+            seatsBySectionAndRow.get(String(section.section_id)) || new Map();
+          const rows = Array.from(rowMap.entries());
+
           return (
             <div
               key={section.section_id}
@@ -71,36 +84,100 @@ export function AuditoriumVenueMap({
                 </span>
               </div>
 
-              <div className="overflow-x-auto pb-1">
-                <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 min-w-[300px]">
-                  {secSeats.map((seat) => {
-                    const isAvailable = seat.status === 'AVAILABLE';
-                    const isSelected = selectedSeatIds.includes(String(seat.seat_id));
+              <div className="overflow-x-auto space-y-2 pb-1">
+                {rows.map(([rowLabel, rowSeats]) => {
+                  const mid = Math.ceil(rowSeats.length / 2);
+                  const leftSeats = rowSeats.slice(0, mid);
+                  const rightSeats = rowSeats.slice(mid);
 
-                    return (
-                      <button
-                        key={seat.seat_id}
-                        type="button"
-                        disabled={!isAvailable}
-                        onClick={() => onToggleSeat(seat)}
-                        aria-pressed={isSelected}
-                        aria-label={`Seat ${seat.seat_code}, ${seat.status}`}
-                        className={cn(
-                          'flex h-10 items-center justify-center rounded-lg border text-[11px] font-semibold transition-all',
-                          !isAvailable &&
-                            'border-[#25292E] bg-[#14171A] text-[#555C63] cursor-not-allowed opacity-50',
-                          isAvailable &&
-                            !isSelected &&
-                            'border-[#3A4048] bg-[#252A30] text-[#F4EFE6] hover:border-[#E66A3D] cursor-pointer',
-                          isSelected &&
-                            'border-[#E66A3D] bg-[#E66A3D] text-[#171A1D] shadow-md shadow-[#E66A3D]/25 cursor-pointer'
-                        )}
-                      >
-                        {seat.seat_code}
-                      </button>
-                    );
-                  })}
-                </div>
+                  return (
+                    <div
+                      key={rowLabel}
+                      className="flex items-center gap-2 min-w-[460px]"
+                    >
+                      <span className="w-6 text-center text-[11px] font-bold text-[#D7B56D]">
+                        {rowLabel}
+                      </span>
+
+                      <div className="flex flex-1 justify-end gap-1.5">
+                        {leftSeats.map((seat) => {
+                          const eff = seat.effective_status || seat.status;
+                          const isAvailable = eff === 'AVAILABLE';
+                          const isHeldByMe = eff === 'HELD_BY_ME';
+                          const isSelected = selectedSeatIds.includes(
+                            String(seat.seat_id)
+                          );
+
+                          return (
+                            <button
+                              key={seat.seat_id}
+                              type="button"
+                              disabled={!isAvailable}
+                              onClick={() => onToggleSeat(seat)}
+                              aria-pressed={isSelected}
+                              title={seat.seat_code}
+                              className={cn(
+                                'h-8 w-8 rounded-md border text-[10px] font-semibold transition-all',
+                                isHeldByMe &&
+                                  'border-[#D7B56D] bg-[#D7B56D]/20 text-[#D7B56D] cursor-not-allowed',
+                                !isAvailable &&
+                                  !isHeldByMe &&
+                                  'border-[#25292E] bg-[#14171A] text-[#555C63] cursor-not-allowed opacity-50',
+                                isAvailable &&
+                                  !isSelected &&
+                                  'border-[#3A4048] bg-[#252A30] text-[#F4EFE6] hover:border-[#E66A3D] cursor-pointer',
+                                isSelected &&
+                                  'border-[#E66A3D] bg-[#E66A3D] text-[#171A1D] cursor-pointer'
+                              )}
+                            >
+                              {seat.seat_number}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {/* Center Aisle */}
+                      <div className="w-6 shrink-0" aria-hidden="true" />
+
+                      <div className="flex flex-1 justify-start gap-1.5">
+                        {rightSeats.map((seat) => {
+                          const eff = seat.effective_status || seat.status;
+                          const isAvailable = eff === 'AVAILABLE';
+                          const isHeldByMe = eff === 'HELD_BY_ME';
+                          const isSelected = selectedSeatIds.includes(
+                            String(seat.seat_id)
+                          );
+
+                          return (
+                            <button
+                              key={seat.seat_id}
+                              type="button"
+                              disabled={!isAvailable}
+                              onClick={() => onToggleSeat(seat)}
+                              aria-pressed={isSelected}
+                              title={seat.seat_code}
+                              className={cn(
+                                'h-8 w-8 rounded-md border text-[10px] font-semibold transition-all',
+                                isHeldByMe &&
+                                  'border-[#D7B56D] bg-[#D7B56D]/20 text-[#D7B56D] cursor-not-allowed',
+                                !isAvailable &&
+                                  !isHeldByMe &&
+                                  'border-[#25292E] bg-[#14171A] text-[#555C63] cursor-not-allowed opacity-50',
+                                isAvailable &&
+                                  !isSelected &&
+                                  'border-[#3A4048] bg-[#252A30] text-[#F4EFE6] hover:border-[#E66A3D] cursor-pointer',
+                                isSelected &&
+                                  'border-[#E66A3D] bg-[#E66A3D] text-[#171A1D] cursor-pointer'
+                              )}
+                            >
+                              {seat.seat_number}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           );

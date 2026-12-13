@@ -3,6 +3,7 @@ import {
   ChevronDown,
   LogOut,
   Menu,
+  ShoppingCart,
   Ticket,
   User,
   X,
@@ -58,6 +59,7 @@ export function Navbar() {
 
   const navItems = [
     { to: '/', label: 'Discover', icon: CalendarDays, end: true },
+    { to: '/cart', label: 'Cart', icon: ShoppingCart, end: false },
     { to: '/bookings', label: 'My Bookings', icon: Ticket, end: false },
     ...(user?.role === 'ADMIN'
       ? [{ to: '/admin', label: 'Admin Dashboard', icon: User, end: false }]

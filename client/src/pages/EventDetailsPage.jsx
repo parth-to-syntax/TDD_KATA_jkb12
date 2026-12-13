@@ -15,7 +15,7 @@ import { Card } from '../components/ui/Card';
 import { AuditoriumVenueMap } from '../components/venue/AuditoriumVenueMap';
 import { StadiumVenueMap } from '../components/venue/StadiumVenueMap';
 import { useToast } from '../context/ToastContext';
-import { createBooking } from '../lib/bookingsApi';
+import { holdSeats } from '../lib/checkoutApi';
 import {
   formatEventDate,
   formatEventPrice,
@@ -74,27 +74,23 @@ export function EventDetailsPage() {
     );
   }
 
-  async function handleConfirmBooking() {
+  async function handleAddToCart() {
     if (selectedSeatIds.length === 0) return;
     setSubmitting(true);
     try {
-      const res = await createBooking({
-        eventId: event.event_id,
-        seatIds: selectedSeatIds,
-      });
+      await holdSeats(event.event_id, selectedSeatIds);
       showToast({
-        title: 'Booking Confirmed',
-        description: `Reserved ${res.booking.ticket_count} seat(s) for ${event.name}.`,
+        title: 'Seats Added to Cart',
+        description: `Held ${selectedSeatIds.length} seat(s) for 10 minutes. Complete checkout before the timer expires.`,
         variant: 'success',
       });
-      navigate('/bookings');
+      navigate('/cart');
     } catch (err) {
       showToast({
-        title: 'Booking Failed',
+        title: 'Could Not Hold Seats',
         description: err.message || 'Selected seats may no longer be available.',
         variant: 'error',
       });
-      // Refresh seat availability from PostgreSQL
       await loadDetails();
     } finally {
       setSubmitting(false);
@@ -252,17 +248,17 @@ export function EventDetailsPage() {
 
                 <Button
                   disabled={selectedSeats.length === 0 || submitting}
-                  onClick={handleConfirmBooking}
+                  onClick={handleAddToCart}
                   className="mt-6 w-full"
                   size="lg"
                 >
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Confirming...
+                      Holding Seats...
                     </>
                   ) : (
-                    `Confirm Booking (${selectedSeats.length})`
+                    `Add to Cart (${selectedSeats.length})`
                   )}
                 </Button>
               </Card>

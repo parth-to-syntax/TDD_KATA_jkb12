@@ -10,6 +10,9 @@ export function createBookingRoutes({ bookingController, authMiddleware }) {
   router.patch('/:id/cancel', (req, res, next) =>
     bookingController.cancel(req, res, next)
   );
+  router.post('/:id/cancel', (req, res, next) =>
+    bookingController.cancel(req, res, next)
+  );
 
   return router;
 }

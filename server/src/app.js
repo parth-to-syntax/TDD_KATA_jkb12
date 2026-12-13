@@ -16,6 +16,10 @@ export function createApp({
   authRoutes,
   eventRoutes,
   bookingRoutes,
+  seatHoldRoutes,
+  couponRoutes,
+  checkoutRoutes,
+  adminRoutes,
   pool,
   corsOrigin,
 }) {
@@ -74,6 +78,18 @@ export function createApp({
   }
   if (bookingRoutes) {
     app.use('/api/bookings', bookingRoutes);
+  }
+  if (seatHoldRoutes) {
+    app.use('/api/holds', seatHoldRoutes);
+  }
+  if (couponRoutes) {
+    app.use('/api/coupons', couponRoutes);
+  }
+  if (checkoutRoutes) {
+    app.use('/api/checkout', checkoutRoutes);
+  }
+  if (adminRoutes) {
+    app.use('/api/admin', adminRoutes);
   }
 
   app.use(errorHandler);
