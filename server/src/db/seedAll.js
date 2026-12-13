@@ -12,7 +12,7 @@ const INDIAN_EVENTS = [
     category: 'Concert',
     daysFromNow: 12,
     price: 1499,
-    total_seats: 80,
+    total_seats: 400,
   },
   {
     event_code: 'KATA-CON-MUM02',
@@ -23,7 +23,7 @@ const INDIAN_EVENTS = [
     category: 'Concert',
     daysFromNow: 18,
     price: 1999,
-    total_seats: 80,
+    total_seats: 400,
   },
   {
     event_code: 'KATA-CON-BLR03',
@@ -34,7 +34,7 @@ const INDIAN_EVENTS = [
     category: 'Concert',
     daysFromNow: 24,
     price: 999,
-    total_seats: 80,
+    total_seats: 400,
   },
   {
     event_code: 'KATA-SPT-AHM01',
@@ -45,7 +45,7 @@ const INDIAN_EVENTS = [
     category: 'Sports',
     daysFromNow: 9,
     price: 1200,
-    total_seats: 80,
+    total_seats: 400,
   },
   {
     event_code: 'KATA-SPT-MUM02',
@@ -56,7 +56,7 @@ const INDIAN_EVENTS = [
     category: 'Sports',
     daysFromNow: 15,
     price: 1500,
-    total_seats: 80,
+    total_seats: 400,
   },
   {
     event_code: 'KATA-SPT-BLR03',
@@ -67,7 +67,7 @@ const INDIAN_EVENTS = [
     category: 'Sports',
     daysFromNow: 21,
     price: 750,
-    total_seats: 80,
+    total_seats: 400,
   },
   {
     event_code: 'KATA-THT-MUM01',
