@@ -3,7 +3,15 @@ import { rateLimit } from 'express-rate-limit';
 import { createApp } from './app.js';
 import pool, { checkDatabaseConnection } from './config/db.js';
 import { createAuthController } from './controllers/authController.js';
-import { authenticate } from './middleware/authMiddleware.js';
+import { authenticate, authorizeRoles } from './middleware/authMiddleware.js';
+import { createBookingController } from './controllers/bookingController.js';
+import { createBookingRepository } from './repositories/bookingRepository.js';
+import { createBookingRoutes } from './routes/bookingRoutes.js';
+import { createBookingService } from './services/bookingService.js';
+import { createEventController } from './controllers/eventController.js';
+import { createEventRepository } from './repositories/eventRepository.js';
+import { createEventRoutes } from './routes/eventRoutes.js';
+import { createEventService } from './services/eventService.js';
 import { createUserRepository } from './repositories/userRepository.js';
 import { createAuthRoutes } from './routes/authRoutes.js';
 import { createAuthService } from './services/authService.js';
@@ -39,8 +47,27 @@ const authRoutes = createAuthRoutes({
   loginLimiter,
 });
 
+const eventRepository = createEventRepository({ pool });
+const eventService = createEventService({ eventRepository });
+const eventController = createEventController({ eventService });
+const eventRoutes = createEventRoutes({
+  eventController,
+  authMiddleware,
+  authorizeRoles,
+});
+
+const bookingRepository = createBookingRepository({ pool });
+const bookingService = createBookingService({ bookingRepository });
+const bookingController = createBookingController({ bookingService });
+const bookingRoutes = createBookingRoutes({
+  bookingController,
+  authMiddleware,
+});
+
 const app = createApp({
   authRoutes,
+  eventRoutes,
+  bookingRoutes,
   pool,
   corsOrigin: CORS_ORIGIN,
 });

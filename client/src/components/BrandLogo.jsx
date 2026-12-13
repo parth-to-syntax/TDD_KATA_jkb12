@@ -27,8 +27,8 @@ export function BrandLogo({ className, showWordmark = true }) {
         />
       </svg>
       {showWordmark && (
-        <span className="font-bold tracking-tight text-lg text-[#F4EFE6]">
-          OVATION
+        <span className="font-bold tracking-widest text-lg text-[#F4EFE6]">
+          KATA
         </span>
       )}
     </span>

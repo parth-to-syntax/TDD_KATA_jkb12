@@ -12,7 +12,7 @@ export function Footer() {
         </div>
 
         <p className="text-xs text-[#8C938B]">
-          &copy; {new Date().getFullYear()} Ovation Ticketing. All rights reserved.
+          &copy; {new Date().getFullYear()} KATA Ticketing. All rights reserved.
         </p>
       </div>
     </footer>

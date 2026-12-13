@@ -1,275 +1,284 @@
-import { ArrowRight, Calendar, MapPin, Ticket } from 'lucide-react';
+import {
+  AlertCircle,
+  Calendar,
+  MapPin,
+  RefreshCw,
+  Search,
+  Ticket,
+  X,
+} from 'lucide-react';
 import { motion } from 'motion/react';
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { EventCard } from '../components/EventCard';
+import { EventCardSkeleton } from '../components/EventCardSkeleton';
 import { Footer } from '../components/Footer';
 import { Navbar } from '../components/Navbar';
-import { TiltCard } from '../components/TiltCard';
 import { Button } from '../components/ui/Button';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import {
-  EVENT_CATEGORIES,
-  FALLBACK_EVENT_IMAGE,
-  MOCK_EVENTS,
-} from '../data/mockEvents';
+import { EVENT_CATEGORIES } from '../lib/eventMedia';
+import { searchEvents } from '../lib/eventsApi';
 import { cn } from '../lib/utils';
 
 export function DashboardPage() {
   const { user } = useAuth();
-  const { showToast } = useToast();
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const navigate = useNavigate();
 
-  const filteredEvents = useMemo(() => {
-    if (selectedCategory === 'All') return MOCK_EVENTS;
-    return MOCK_EVENTS.filter((event) => event.category === selectedCategory);
-  }, [selectedCategory]);
+  const [query, setQuery] = useState('');
+  const [venue, setVenue] = useState('');
+  const [category, setCategory] = useState('All');
+  const [startDate, setStartDate] = useState('');
 
-  const featuredEvent = filteredEvents[0] || null;
-  const secondaryEvents = filteredEvents.slice(1);
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  function handlePreviewBooking(event) {
-    showToast({
-      title: 'Phase 2 Preview',
-      description: `Seat selection for "${event.title}" will be enabled in the next phase.`,
-      variant: 'info',
-    });
-  }
+  const hasActiveFilters =
+    Boolean(query.trim()) ||
+    Boolean(venue.trim()) ||
+    category !== 'All' ||
+    Boolean(startDate);
 
-  function handleImageError(e) {
-    if (e.currentTarget.src !== FALLBACK_EVENT_IMAGE) {
-      e.currentTarget.src = FALLBACK_EVENT_IMAGE;
+  const loadEvents = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const results = await searchEvents({
+        q: query,
+        venue,
+        category,
+        startDate,
+      });
+      setEvents(results);
+    } catch (err) {
+      setError(err.message || 'Unable to load upcoming events.');
+    } finally {
+      setLoading(false);
     }
+  }, [query, venue, category, startDate]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      loadEvents();
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [loadEvents]);
+
+  function handleClearFilters() {
+    setQuery('');
+    setVenue('');
+    setCategory('All');
+    setStartDate('');
   }
+
+  function handleSelectEvent(event) {
+    navigate(`/events/${event.event_id}`);
+  }
+
+  const featuredEvent = events[0] || null;
+  const secondaryEvents = events.slice(1);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#171A1D] text-[#F4EFE6]">
       <Navbar />
 
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        {/* Editorial Welcome Header */}
+      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        {/* Compact Editorial Hero + Search Bar */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24 }}
-          className="flex flex-col gap-6 border-b border-[#272B30] pb-10 md:flex-row md:items-end md:justify-between"
+          transition={{ duration: 0.22 }}
+          className="border-b border-[#272B30] pb-8"
         >
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D7B56D]/30 bg-[#D7B56D]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#D7B56D]">
-              Member · {user?.role}
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D7B56D]/30 bg-[#D7B56D]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#D7B56D]">
+                Member · {user?.role}
+              </div>
+              <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#F4EFE6] sm:text-4xl">
+                Curated for{' '}
+                <span className="font-editorial italic font-normal text-[#F4EFE6]">
+                  {user?.name}
+                </span>
+              </h1>
             </div>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#F4EFE6] sm:text-5xl">
-              Curated for{' '}
-              <span className="font-editorial italic font-normal text-[#F4EFE6]">
-                {user?.name}
-              </span>
-            </h1>
-            <p className="mt-3 text-base text-[#B9C0B5] leading-relaxed">
-              Explore upcoming concerts, theatre, sports, and conferences. Live
-              ticketing &amp; seat reservations launch in Phase 2.
-            </p>
-          </div>
 
-          <div className="flex shrink-0 items-center gap-3">
             <Link
               to="/bookings"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#343A40] bg-[#1E2226] px-5 py-3 text-sm font-semibold text-[#F4EFE6] transition-colors hover:bg-[#262B30]"
+              className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#343A40] bg-[#1E2226] px-4 py-2.5 text-sm font-semibold text-[#F4EFE6] transition-colors hover:bg-[#262B30]"
             >
               <Ticket className="h-4 w-4 text-[#E66A3D]" />
               My Bookings
-              <ArrowRight className="h-4 w-4 text-[#B9C0B5]" />
             </Link>
+          </div>
+
+          {/* Search & Filter Controls */}
+          <div className="mt-6 rounded-2xl border border-[#2A2F35] bg-[#1E2226] p-3 sm:p-4 shadow-xl shadow-black/30">
+            <div className="grid gap-3 md:grid-cols-12">
+              <div className="relative md:col-span-5">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B9C0B5]" />
+                <input
+                  type="search"
+                  aria-label="Search events by name or keyword"
+                  placeholder="Search concerts, theatre, or keywords..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-[#2E3339] bg-[#121518] pl-10 pr-3.5 text-sm text-[#F4EFE6] placeholder:text-[#6C737A] focus-visible:outline-none focus-visible:border-[#E66A3D] focus-visible:ring-2 focus-visible:ring-[#E66A3D]/25"
+                />
+              </div>
+
+              <div className="relative md:col-span-4">
+                <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D7B56D]" />
+                <input
+                  type="text"
+                  aria-label="Filter by location or venue"
+                  placeholder="City or venue..."
+                  value={venue}
+                  onChange={(e) => setVenue(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-[#2E3339] bg-[#121518] pl-10 pr-3.5 text-sm text-[#F4EFE6] placeholder:text-[#6C737A] focus-visible:outline-none focus-visible:border-[#E66A3D] focus-visible:ring-2 focus-visible:ring-[#E66A3D]/25"
+                />
+              </div>
+
+              <div className="relative md:col-span-3">
+                <Calendar className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D7B56D]" />
+                <input
+                  type="date"
+                  aria-label="Filter from date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-[#2E3339] bg-[#121518] pl-10 pr-3 text-sm text-[#F4EFE6] [color-scheme:dark] focus-visible:outline-none focus-visible:border-[#E66A3D] focus-visible:ring-2 focus-visible:ring-[#E66A3D]/25"
+                />
+              </div>
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#272B30]">
+              <div
+                className="flex flex-wrap gap-2"
+                role="tablist"
+                aria-label="Filter events by category"
+              >
+                {EVENT_CATEGORIES.map((cat) => {
+                  const active = category === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setCategory(cat)}
+                      className={cn(
+                        'rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
+                        active
+                          ? 'bg-[#F4EFE6] text-[#171A1D]'
+                          : 'border border-[#2D3238] bg-[#171A1D] text-[#B9C0B5] hover:border-[#3D434A] hover:text-[#F4EFE6]'
+                      )}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={handleClearFilters}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#E66A3D] hover:bg-[#E66A3D]/10 transition-colors cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                  Clear search
+                </button>
+              )}
+            </div>
           </div>
         </motion.section>
 
-        {/* Category Filter Bar */}
-        <section className="mt-10" aria-labelledby="discover-heading">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-              <h2 id="discover-heading" className="text-xl font-bold text-[#F4EFE6]">
-                Upcoming Season
-              </h2>
-              <span className="rounded-full border border-[#2D3238] bg-[#1E2226] px-2.5 py-0.5 text-xs font-medium text-[#B9C0B5]">
-                Preview Data
+        {/* Results Section */}
+        <section className="mt-8" aria-labelledby="discover-heading">
+          <div className="flex items-center justify-between gap-4">
+            <h2 id="discover-heading" className="text-xl font-bold text-[#F4EFE6]">
+              Upcoming Season
+            </h2>
+            {!loading && !error && (
+              <span className="text-xs font-medium text-[#B9C0B5]">
+                {events.length} {events.length === 1 ? 'event' : 'events'} found
               </span>
-            </div>
-
-            <div
-              className="flex flex-wrap gap-2"
-              role="tablist"
-              aria-label="Filter events by category"
-            >
-              {EVENT_CATEGORIES.map((category) => {
-                const active = selectedCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setSelectedCategory(category)}
-                    className={cn(
-                      'rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
-                      active
-                        ? 'bg-[#F4EFE6] text-[#171A1D]'
-                        : 'border border-[#2D3238] bg-[#1E2226] text-[#B9C0B5] hover:border-[#3D434A] hover:text-[#F4EFE6]'
-                    )}
-                  >
-                    {category}
-                  </button>
-                );
-              })}
-            </div>
+            )}
           </div>
 
-          {/* Asymmetric Featured Event Card */}
-          {featuredEvent && (
-            <motion.div
-              key={featuredEvent.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="mt-8"
-            >
-              <TiltCard maxTilt={2.5}>
-                <article className="group grid overflow-hidden rounded-3xl border border-[#2A2F35] bg-[#1E2226] lg:grid-cols-12 shadow-2xl shadow-black/40">
-                  <div className="relative h-64 overflow-hidden sm:h-80 lg:col-span-7 lg:h-auto min-h-[320px]">
-                    <img
-                      src={featuredEvent.image}
-                      alt={featuredEvent.imageAlt}
-                      onError={handleImageError}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#171A1D]/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#1E2226]/30" />
-                    <span className="absolute left-5 top-5 rounded-full bg-[#171A1D]/85 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#D7B56D] backdrop-blur-sm">
-                      Featured · {featuredEvent.category}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#B9C0B5]">
-                        <span className="inline-flex items-center gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-[#E66A3D]" />
-                          {featuredEvent.availability} ({featuredEvent.seatsLeft} left)
-                        </span>
-                        <span className="text-base font-bold text-[#F4EFE6]">
-                          {featuredEvent.price}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-4 text-2xl font-bold leading-snug text-[#F4EFE6] sm:text-3xl">
-                        {featuredEvent.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#B9C0B5]">
-                        {featuredEvent.subtitle}
-                      </p>
-
-                      <div className="mt-6 space-y-2 text-sm text-[#B9C0B5]">
-                        <p className="flex items-center gap-2.5">
-                          <Calendar className="h-4 w-4 text-[#D7B56D]" />
-                          {featuredEvent.date}
-                        </p>
-                        <p className="flex items-center gap-2.5">
-                          <MapPin className="h-4 w-4 text-[#D7B56D]" />
-                          {featuredEvent.venue}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-8 pt-6 border-t border-[#2A2F35]">
-                      <Button
-                        onClick={() => handlePreviewBooking(featuredEvent)}
-                        className="w-full"
-                        size="lg"
-                      >
-                        Reserve Seats
-                        <ArrowRight className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </article>
-              </TiltCard>
-            </motion.div>
+          {/* Loading State */}
+          {loading && (
+            <div className="mt-6 space-y-8">
+              <EventCardSkeleton featured />
+              <div className="grid gap-6 sm:grid-cols-2">
+                <EventCardSkeleton />
+                <EventCardSkeleton />
+              </div>
+            </div>
           )}
 
-          {/* Secondary Editorial Grid */}
-          {secondaryEvents.length > 0 && (
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
-              {secondaryEvents.map((event, index) => (
-                <motion.div
-                  key={event.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.24, delay: index * 0.05 }}
+          {/* Error State */}
+          {!loading && error && (
+            <div
+              role="alert"
+              className="mt-8 rounded-2xl border border-[#E66A3D]/35 bg-[#1E2226] p-8 text-center"
+            >
+              <AlertCircle className="mx-auto h-8 w-8 text-[#E66A3D]" />
+              <h3 className="mt-3 text-lg font-semibold text-[#F4EFE6]">
+                Could not load events
+              </h3>
+              <p className="mt-1 text-sm text-[#B9C0B5]">{error}</p>
+              <Button onClick={loadEvents} variant="secondary" className="mt-5">
+                <RefreshCw className="h-4 w-4" />
+                Try again
+              </Button>
+            </div>
+          )}
+
+          {/* Empty State */}
+          {!loading && !error && events.length === 0 && (
+            <div className="mt-8 rounded-2xl border border-[#2A2F35] bg-[#1E2226] p-10 text-center">
+              <Search className="mx-auto h-8 w-8 text-[#D7B56D]" />
+              <h3 className="mt-3 text-lg font-semibold text-[#F4EFE6]">
+                No matching events found
+              </h3>
+              <p className="mt-1 text-sm text-[#B9C0B5]">
+                Try adjusting your search keywords, location, date, or category.
+              </p>
+              {hasActiveFilters && (
+                <Button
+                  onClick={handleClearFilters}
+                  variant="secondary"
+                  className="mt-5"
                 >
-                  <TiltCard maxTilt={3.5} className="h-full">
-                    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#2A2F35] bg-[#1E2226] shadow-xl shadow-black/30">
-                      <div className="relative h-56 overflow-hidden">
-                        <img
-                          src={event.image}
-                          alt={event.imageAlt}
-                          loading="lazy"
-                          onError={handleImageError}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#1E2226] via-transparent to-transparent" />
-                        <span className="absolute left-4 top-4 rounded-full bg-[#171A1D]/85 px-3 py-1 text-xs font-semibold text-[#F4EFE6] backdrop-blur-sm">
-                          {event.category}
-                        </span>
-                        <span className="absolute right-4 top-4 rounded-full bg-[#171A1D]/85 px-3 py-1 text-xs font-bold text-[#D7B56D] backdrop-blur-sm">
-                          {event.price}
-                        </span>
-                      </div>
+                  Clear all filters
+                </Button>
+              )}
+            </div>
+          )}
 
-                      <div className="flex flex-1 flex-col justify-between p-6">
-                        <div>
-                          <div className="flex items-center gap-2 text-xs font-medium text-[#B9C0B5]">
-                            <span
-                              className={cn(
-                                'h-2 w-2 rounded-full',
-                                event.seatsLeft <= 20 ? 'bg-[#E66A3D]' : 'bg-[#B9C0B5]'
-                              )}
-                            />
-                            <span>
-                              {event.availability} · {event.seatsLeft} seats left
-                            </span>
-                          </div>
+          {/* Events List */}
+          {!loading && !error && featuredEvent && (
+            <div className="mt-6 space-y-8">
+              <EventCard
+                event={featuredEvent}
+                featured
+                onSelect={handleSelectEvent}
+              />
 
-                          <h3 className="mt-2.5 text-xl font-bold text-[#F4EFE6]">
-                            {event.title}
-                          </h3>
-                          <p className="mt-2 text-sm text-[#B9C0B5] leading-relaxed">
-                            {event.subtitle}
-                          </p>
-
-                          <div className="mt-4 space-y-1.5 text-xs text-[#B9C0B5]">
-                            <p className="flex items-center gap-2">
-                              <Calendar className="h-3.5 w-3.5 text-[#D7B56D]" />
-                              {event.date}
-                            </p>
-                            <p className="flex items-center gap-2">
-                              <MapPin className="h-3.5 w-3.5 text-[#D7B56D]" />
-                              {event.venue}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="mt-6 pt-4 border-t border-[#2A2F35]">
-                          <Button
-                            variant="secondary"
-                            onClick={() => handlePreviewBooking(event)}
-                            className="w-full"
-                          >
-                            Reserve Seats
-                            <ArrowRight className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    </article>
-                  </TiltCard>
-                </motion.div>
-              ))}
+              {secondaryEvents.length > 0 && (
+                <div className="grid gap-6 sm:grid-cols-2">
+                  {secondaryEvents.map((event) => (
+                    <EventCard
+                      key={event.event_id}
+                      event={event}
+                      onSelect={handleSelectEvent}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </section>

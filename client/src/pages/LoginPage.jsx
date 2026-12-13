@@ -44,7 +44,7 @@ export function LoginPage() {
       const data = await login({ email: email.trim(), password });
       showToast({
         title: `Welcome back, ${data.user?.name || 'Guest'}`,
-        description: 'You are now signed in to Ovation.',
+        description: 'You are now signed in to KATA.',
         variant: 'success',
       });
       navigate(from, { replace: true });
@@ -107,7 +107,7 @@ export function LoginPage() {
             <div className="mb-6">
               <h1 className="text-2xl font-bold text-[#F4EFE6]">Sign in</h1>
               <p className="mt-1.5 text-sm text-[#B9C0B5]">
-                Enter your credentials to access your Ovation account.
+                Enter your credentials to access your KATA account.
               </p>
             </div>
 
@@ -178,7 +178,7 @@ export function LoginPage() {
             </form>
 
             <p className="mt-6 text-center text-sm text-[#B9C0B5]">
-              New to Ovation?{' '}
+              New to KATA?{' '}
               <Link
                 to="/register"
                 className="font-semibold text-[#E66A3D] hover:text-[#ed7b52] transition-colors"

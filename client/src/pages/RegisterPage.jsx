@@ -78,7 +78,7 @@ export function RegisterPage() {
       });
       showToast({
         title: 'Account created',
-        description: `Welcome to Ovation, ${data.user?.name || name.trim()}.`,
+        description: `Welcome to KATA, ${data.user?.name || name.trim()}.`,
         variant: 'success',
       });
       navigate('/', { replace: true });
@@ -119,7 +119,7 @@ export function RegisterPage() {
             .
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#B9C0B5]">
-            Create an Ovation account to discover curated live events and manage
+            Create a KATA account to discover curated live events and manage
             your upcoming reservations.
           </p>
         </div>
@@ -141,7 +141,7 @@ export function RegisterPage() {
             <div className="mb-6">
               <h1 className="text-2xl font-bold text-[#F4EFE6]">Create account</h1>
               <p className="mt-1.5 text-sm text-[#B9C0B5]">
-                Join Ovation to explore upcoming concerts, theatre, and sports.
+                Join KATA to explore upcoming concerts, theatre, and sports.
               </p>
             </div>
 

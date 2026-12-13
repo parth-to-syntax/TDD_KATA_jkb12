@@ -59,6 +59,9 @@ export function Navbar() {
   const navItems = [
     { to: '/', label: 'Discover', icon: CalendarDays, end: true },
     { to: '/bookings', label: 'My Bookings', icon: Ticket, end: false },
+    ...(user?.role === 'ADMIN'
+      ? [{ to: '/admin', label: 'Admin Dashboard', icon: User, end: false }]
+      : []),
   ];
 
   const initials = (user?.name || 'U')
@@ -72,7 +75,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-[#272B30] bg-[#171A1D]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
-          <Link to="/" aria-label="Ovation home">
+          <Link to="/" aria-label="KATA home">
             <BrandLogo />
           </Link>
 

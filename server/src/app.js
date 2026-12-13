@@ -12,7 +12,13 @@ function parseAllowedOrigins(corsOrigin) {
     .filter(Boolean);
 }
 
-export function createApp({ authRoutes, pool, corsOrigin }) {
+export function createApp({
+  authRoutes,
+  eventRoutes,
+  bookingRoutes,
+  pool,
+  corsOrigin,
+}) {
   const app = express();
   const allowedOrigins = parseAllowedOrigins(corsOrigin);
 
@@ -63,6 +69,12 @@ export function createApp({ authRoutes, pool, corsOrigin }) {
   });
 
   app.use('/api/auth', authRoutes);
+  if (eventRoutes) {
+    app.use('/api/events', eventRoutes);
+  }
+  if (bookingRoutes) {
+    app.use('/api/bookings', bookingRoutes);
+  }
 
   app.use(errorHandler);
 
