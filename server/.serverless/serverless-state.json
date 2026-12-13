@@ -34,7 +34,7 @@
       },
       "environment": {
         "NODE_ENV": "production",
-        "DATABASE_URL": "postgresql://neondb_owner:npg_Laeir8wYMkI1@ep-solitary-tree-biyguheh-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+        "DATABASE_URL": "${env:DATABASE_URL}",
         "JWT_SECRET": "a9f4c2e8b1d7043e8c6a5f9d2b4e7a1c8f0d3e6b9a2c5f8e1d4b7a0c3f6e9b2d",
         "JWT_EXPIRES_IN": "1d",
         "CORS_ORIGIN": "https://eventbooking-ashy.vercel.app/,http://localhost:5173",
